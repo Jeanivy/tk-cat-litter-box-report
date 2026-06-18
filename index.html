@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小壹开放式猫砂盆 TK 竞品推广分析报告</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #60707c;
+      --line: #d9e1e7;
+      --soft: #f5f7f9;
+      --panel: #ffffff;
+      --brand: #0d6b75;
+      --brand-2: #2f7d32;
+      --warn: #9b4d00;
+      --danger: #9b1c31;
+      --blue: #2457a6;
+      --shadow: 0 8px 28px rgba(23, 32, 38, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef3f5;
+      font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 56px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border-radius: 8px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    p { margin: 0 0 10px; }
+
+    .subtitle {
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8fafb;
+      color: #33444f;
+      font-size: 12px;
+    }
+
+    section {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.kpi {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fbfcfd;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-weight: 750;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .callout {
+      border-left: 4px solid var(--brand);
+      background: #eef8f8;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 14px 0 0;
+    }
+
+    .callout strong { color: var(--brand); }
+
+    .warning {
+      border-left-color: var(--warn);
+      background: #fff7ed;
+    }
+
+    .warning strong { color: var(--warn); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2f6f8;
+      color: #31414d;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    tbody tr:hover { background: #f9fbfc; }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e7f3f4;
+      color: var(--brand);
+      font-weight: 750;
+      font-size: 12px;
+    }
+
+    .bar {
+      position: relative;
+      min-width: 110px;
+      height: 9px;
+      border-radius: 999px;
+      background: #e6ecef;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+    }
+
+    .bar.green span { background: var(--brand-2); }
+    .bar.blue span { background: var(--blue); }
+    .bar.red span { background: var(--danger); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e7f3f4;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .pill.green { background: #e9f6ec; color: var(--brand-2); }
+    .pill.warn { background: #fff3df; color: var(--warn); }
+    .pill.red { background: #fdecef; color: var(--danger); }
+    .pill.blue { background: #edf4ff; color: var(--blue); }
+
+    ul, ol {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+
+    li { margin: 6px 0; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+      padding: 14px;
+    }
+
+    .step .time {
+      font-weight: 750;
+      color: var(--brand);
+    }
+
+    .source {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .table-wrap table {
+      margin-top: 0;
+      min-width: 920px;
+    }
+
+    .table-wrap th,
+    .table-wrap td {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table-wrap tr:last-child td { border-bottom: none; }
+
+    @media (max-width: 880px) {
+      .grid.kpi, .grid.two, .split {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 24px; }
+      section, header { padding: 18px; }
+      .step { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>小壹开放式猫砂盆 TK 三个月 1000 台推广执行方案</h1>
+      <p class="subtitle">目标是在 TikTok Shop 用 3 个月卖到 1000 台小壹开放式猫砂盆。报告先分析 TAYACICY、CATLINK、Oneisall、PetPivot 四款竞品的发布节奏、红人账号、素材表现和销量承接，再整理小壹的成本边界、预算分配和 3 个月执行计划。</p>
+      <div class="meta">
+        <span class="tag">分析日期：2026-06-18</span>
+        <span class="tag">数据范围：2025-12-20 至 2026-06-17</span>
+        <span class="tag">口径：视频归因 + 商品日增量</span>
+        <span class="tag">目标：3 个月 1000 台</span>
+        <span class="tag">用途：小壹 TK 销售推广执行</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>报告内容结构</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阅读顺序</th>
+              <th>模块</th>
+              <th>用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>TK 竞品总览与发布节奏</td><td>先看 TAYACICY、CATLINK、Oneisall、PetPivot 如何铺视频、放大素材和承接销量。</td></tr>
+            <tr><td class="num">2</td><td>竞品红人账号、月度复投与高销量素材</td><td>拆真实红人、官号、营销号，按自然月看新增/复投达人、粉丝等级分布和高销量视频。</td></tr>
+            <tr><td class="num">3</td><td>小壹目标与成本边界</td><td>明确 3 个月 1000 台目标、单台成本、盈亏 ROAS 和 CAC 红线。</td></tr>
+            <tr><td class="num">4</td><td>小壹 3 个月预算与节奏</td><td>明确红人样品、红人合作、红人复投、广告推广四项预算和月度目标。</td></tr>
+            <tr><td class="num">5</td><td>执行动作与检查清单</td><td>落到 0-14 天、15-30 天、31-60 天、61-90 天的具体动作和每周复盘项。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>四个竞品总览</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌/商品</th>
+              <th class="num">当前可见视频</th>
+              <th class="num">达人数量</th>
+              <th class="num">商品销量增量</th>
+              <th class="num">商品销售额增量</th>
+              <th class="num">视频归因销量</th>
+              <th class="num">视频累计消耗</th>
+              <th>打法判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong><br><span class="pill green">中等规模，长尾承接</span></td>
+              <td class="num">108</td>
+              <td class="num">61</td>
+              <td class="num">1,934</td>
+              <td class="num">$259,418</td>
+              <td class="num">535</td>
+              <td class="num">$13,494</td>
+              <td>3 月密集铺达人，5 月二次拉升；当前可见素材累计消耗不高，但直播与历史素材承接较强。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong><br><span class="pill warn">少数核心红人驱动</span></td>
+              <td class="num">171</td>
+              <td class="num">63</td>
+              <td class="num">962</td>
+              <td class="num">$191,795</td>
+              <td class="num">631</td>
+              <td class="num">$31,207</td>
+              <td>Mama J 单账号贡献 380 单，过度依赖少数测评红人，整体销量效率不如铺量型品牌。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong><br><span class="pill blue">高客单强投流</span></td>
+              <td class="num">87</td>
+              <td class="num">27</td>
+              <td class="num">1,683</td>
+              <td class="num">$1,001,919</td>
+              <td class="num">1,314</td>
+              <td class="num">$210,029</td>
+              <td>视频不多，但 Leo &amp; Simba、eMac Bulldogs 两个账号强复投，5 月集中爆发。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong><br><span class="pill red">规模化压制打法</span></td>
+              <td class="num">300</td>
+              <td class="num">141</td>
+              <td class="num">24,265</td>
+              <td class="num">$3,752,353</td>
+              <td class="num">8,500</td>
+              <td class="num">$354,316</td>
+              <td>达人矩阵、视频高频、素材放大与直播同时拉满，是目前最值得作为上限模型的竞品。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">说明：商品销量/销售额采用商品详情页日增量合计；视频归因销量/销售额采用商品关联视频表合计。视频表中的“投放消耗”为单条视频截至导出时的累计消耗，不能还原为自然月实际广告花费；按发布时间聚合时，只能理解为“该月发布素材截至导出时累计获得的投流强度”。两个口径不完全一致，趋势判断优先看商品日增量，素材效率优先看视频归因。</p>
+    </section>
+
+    <section>
+      <h2>发布节奏对比</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>发布时间范围</th>
+              <th class="num">周均视频</th>
+              <th class="num">有发布的天数</th>
+              <th>月度视频节奏</th>
+              <th>节奏结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong></td>
+              <td>2026-02-13 至 2026-06-11</td>
+              <td class="num">6.4</td>
+              <td class="num">52</td>
+              <td>2 月 2 条，3 月 44 条，4 月 28 条，5 月 28 条，6 月 6 条</td>
+              <td>先小规模预热，3 月集中铺量，后续降频但靠直播和历史内容续卖。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong></td>
+              <td>2026-01-16 至 2026-06-15</td>
+              <td class="num">7.9</td>
+              <td class="num">86</td>
+              <td>1 月 7 条，2 月 19 条，3 月 65 条，4 月 42 条，5 月 23 条，6 月 15 条</td>
+              <td>启动早、铺量久，但后段销量不强，说明内容效率和承接效率一般。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong></td>
+              <td>2026-03-22 至 2026-06-10</td>
+              <td class="num">7.5</td>
+              <td class="num">50</td>
+              <td>3 月 6 条，4 月 15 条，5 月 60 条，6 月 6 条</td>
+              <td>5 月集中爆发，少数素材配合重投流，短周期内打出高销售额。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong></td>
+              <td>2026-03-02 至 2026-06-15</td>
+              <td class="num">19.8</td>
+              <td class="num">95</td>
+              <td>3 月 66 条，4 月 65 条，5 月 116 条，6 月 53 条</td>
+              <td>几乎不断档，高频压制式发布；5 月视频继续加密，销量峰值最大。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warning">
+        <strong>对小壹的启发：</strong>如果目标是 3 个月卖到 1000 台，不能按“每周 2-3 条慢慢测”的节奏。第 1 月至少要准备 30-40 条达人视频，第 2 月把有效账号和有效素材复投放大。
+      </div>
+    </section>
+
+    <section>
+      <h2>销量和素材放大强度</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th class="num">视频归因/总销量</th>
+              <th class="num">付费视频占视频归因销量</th>
+              <th class="num">累计消耗/视频归因单</th>
+              <th class="num">直播数增量</th>
+              <th>判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong></td>
+              <td class="num">27.7%</td>
+              <td class="num">68.4%</td>
+              <td class="num">$36.91</td>
+              <td class="num">231</td>
+              <td>视频归因占比低，后段更依赖直播、商品页、历史内容和非当前可见视频承接。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong></td>
+              <td class="num">65.6%</td>
+              <td class="num">97.5%</td>
+              <td class="num">$49.46</td>
+              <td class="num">74</td>
+              <td>自然视频几乎不卖，核心视频被明显放大，但整体销量规模偏小。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong></td>
+              <td class="num">78.1%</td>
+              <td class="num">95.7%</td>
+              <td class="num">$166.81</td>
+              <td class="num">70</td>
+              <td>高客单素材放大强，累计消耗很高，但销售额大；适合预算充足时复制。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong></td>
+              <td class="num">35.0%</td>
+              <td class="num">99.4%</td>
+              <td class="num">$41.68</td>
+              <td class="num">1,367</td>
+              <td>短视频素材负责起势，直播承接负责放大总销量，是最完整的闭环模型。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top: 14px;">
+        <div class="card">
+          <h3>素材放大不是可选项</h3>
+          <p>CATLINK、Oneisall、PetPivot 中带累计消耗的视频分别贡献 97.5%、95.7%、99.4% 的视频归因销量。对于自动猫砂盆这种高客单、高决策门槛产品，自然内容更像素材筛选池，真正的销量来自已验证素材的持续放大。</p>
+        </div>
+        <div class="card">
+          <h3>直播承接决定上限</h3>
+          <p>PetPivot 的商品销量远高于视频归因销量，且带货直播数增量达到 1,367。说明高频达人视频把需求打出来后，直播、商品页、优惠和历史素材会共同吃掉后续转化。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心红人和复投模式</h2>
+      <div class="callout warning" style="margin-bottom: 14px;">
+        <strong>账号分类口径：</strong>以下“核心账号”优先指真实外部红人合作账号；已确认的品牌官号/品牌自有营销号单独看，不并入外部红人合作效率。当前已按营销号处理：CATLINK 的 SonBrantley17、Oneisall 的 Cooper and coco、PetPivot 的 PetPivot Live。
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th class="num">多视频账号数</th>
+              <th class="num">多视频账号视频数</th>
+              <th>核心账号</th>
+              <th>复投模式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong></td>
+              <td class="num">15</td>
+              <td class="num">62</td>
+              <td>Gimbles &amp; Dorm：4 条，126 单；Madi：2 条，62 单；Brittany：3 条，36 单</td>
+              <td>中腰部达人复投，成本轻，效率靠少数爆款拉动。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong></td>
+              <td class="num">20</td>
+              <td class="num">128</td>
+              <td>Mama J：28 条，380 单；Cookie Cat：18 条，50 单；Soul Aligned：8 条，67 单</td>
+              <td>一个强测评号持续产出，多账号辅助，但集中度过高。SonBrantley17 按营销号处理，不计入真实红人核心池。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong></td>
+              <td class="num">11</td>
+              <td class="num">71</td>
+              <td>Leo &amp; Simba：12 条，393 单；eMac Bulldogs：15 条，317 单</td>
+              <td>两个真实合作账号撑起主要视频归因销量，适合高预算复投和素材放大。Cooper and coco 按营销号处理，单独看素材承接作用。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong></td>
+              <td class="num">37</td>
+              <td class="num">196</td>
+              <td>Colton：47 条，1,811 单；Gimbles &amp; Dorm：11 条，963 单；Fluffy Finds：3 条，731 单</td>
+              <td>大矩阵筛选 + 头部爆款重投 + 核心账号长期复投。PetPivot Live 按品牌自有营销号处理，不计入外部红人合作。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>品牌官号/自有营销号</th>
+              <th>处理方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong></td>
+              <td>TAYACICY-US、TAYACICY-Home</td>
+              <td>品牌自发内容，保留做信任背书，不用于判断红人合作效率。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong></td>
+              <td>CATLINK Global、SonBrantley17</td>
+              <td>CATLINK Global 为官号；SonBrantley17 按营销号拆出，单独看素材量和承接。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong></td>
+              <td>Cooper and coco</td>
+              <td>按营销号拆出，不并入真实外部红人合作池。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong></td>
+              <td>PetPivot、PetPivot Live</td>
+              <td>PetPivot 为官号；PetPivot Live / lazycat.clean 为品牌自有营销号，单独评估直播和营销承接。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>小壹红人池优先级：</strong>优先找已经在竞品里验证过的猫宠/家庭/真实测评型达人，其次找有大猫、多猫、开放式猫砂盆讨论场景的中腰部账号。品牌自营号可以做信任背书，但不要期待它单独卖货。
+      </div>
+    </section>
+
+    <section>
+      <h2>竞品每月新增/复投合作达人</h2>
+      <p>以下只统计真实外部合作达人，已剔除品牌官号和已确认营销号。新增合作达人指该账号首次为该品牌发布视频的自然月；复投达人指之前月份已发布过、本月继续发布的账号；当月多条账号指同一账号当月发布 2 条及以上。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>月份</th>
+              <th class="num">当月合作达人</th>
+              <th class="num">新增达人</th>
+              <th class="num">复投达人</th>
+              <th class="num">当月多条账号</th>
+              <th class="num">视频数</th>
+              <th class="num">视频订单</th>
+              <th>判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="4"><strong>TAYACICY</strong></td><td>2026-03</td><td class="num">26</td><td class="num">26</td><td class="num">0</td><td class="num">3</td><td class="num">30</td><td class="num">153</td><td>首月集中新增，先铺测试面。</td></tr>
+            <tr><td>2026-04</td><td class="num">19</td><td class="num">15</td><td class="num">4</td><td class="num">4</td><td class="num">25</td><td class="num">162</td><td>仍以新增为主，同时开始少量复投。</td></tr>
+            <tr><td>2026-05</td><td class="num">18</td><td class="num">14</td><td class="num">4</td><td class="num">6</td><td class="num">28</td><td class="num">203</td><td>新增不断，复投账号当月多条增加。</td></tr>
+            <tr><td>2026-06</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">1</td><td class="num">6</td><td class="num">6</td><td>进入低频长尾。</td></tr>
+
+            <tr><td rowspan="5"><strong>CATLINK</strong></td><td>2026-02</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">3</td><td class="num">10</td><td class="num">25</td><td>小规模测试。</td></tr>
+            <tr><td>2026-03</td><td class="num">26</td><td class="num">24</td><td class="num">2</td><td class="num">10</td><td class="num">60</td><td class="num">435</td><td>集中新增，Mama J 等核心达人拉爆。</td></tr>
+            <tr><td>2026-04</td><td class="num">21</td><td class="num">18</td><td class="num">3</td><td class="num">3</td><td class="num">34</td><td class="num">69</td><td>继续新增，但视频订单下滑。</td></tr>
+            <tr><td>2026-05</td><td class="num">13</td><td class="num">10</td><td class="num">3</td><td class="num">3</td><td class="num">17</td><td class="num">37</td><td>新增和复投都收缩。</td></tr>
+            <tr><td>2026-06</td><td class="num">8</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num">14</td><td class="num">18</td><td>长尾维护。</td></tr>
+
+            <tr><td rowspan="3"><strong>Oneisall</strong></td><td>2026-04</td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">2</td><td class="num">11</td><td class="num">252</td><td>少量新增但单账号效率高。</td></tr>
+            <tr><td>2026-05</td><td class="num">20</td><td class="num">18</td><td class="num">2</td><td class="num">8</td><td class="num">50</td><td class="num">964</td><td>新增合作达人明显增加，核心达人复投同步放大。</td></tr>
+            <tr><td>2026-06</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">1</td><td class="num">6</td><td class="num">17</td><td>只靠复投，新增断档，素材开始乏力。</td></tr>
+
+            <tr><td rowspan="4"><strong>PetPivot</strong></td><td>2026-03</td><td class="num">41</td><td class="num">41</td><td class="num">0</td><td class="num">14</td><td class="num">65</td><td class="num">3,641</td><td>首月极强新增，直接打爆。</td></tr>
+            <tr><td>2026-04</td><td class="num">30</td><td class="num">23</td><td class="num">7</td><td class="num">6</td><td class="num">56</td><td class="num">3,023</td><td>保留复投，同时继续补新。</td></tr>
+            <tr><td>2026-05</td><td class="num">59</td><td class="num">50</td><td class="num">9</td><td class="num">15</td><td class="num">101</td><td class="num">1,455</td><td>新增再次加速，维持达人池新鲜度。</td></tr>
+            <tr><td>2026-06</td><td class="num">34</td><td class="num">25</td><td class="num">9</td><td class="num">3</td><td class="num">52</td><td class="num">229</td><td>仍持续新增，防止素材疲劳。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>对小壹的直接启发：</strong>第二、三个月必须继续新增合作达人。PetPivot 和 TAYACICY 都不是只靠首月达人复投，后续月份仍持续补新；Oneisall 6 月新增断档后，视频订单明显下滑。小壹第 2 月建议新增 15-20 个合作达人，第 3 月继续新增 10-15 个合作达人。
+      </div>
+    </section>
+
+    <section>
+      <h2>竞品每月合作达人粉丝等级分布</h2>
+      <p>以下为每个自然月真实外部合作达人账号数分布，按粉丝区间统计，已剔除品牌官号和营销号。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>月份</th>
+              <th class="num">&gt;100k</th>
+              <th class="num">50k-100k</th>
+              <th class="num">10k-50k</th>
+              <th class="num">5k-10k</th>
+              <th class="num">1k-5k</th>
+              <th class="num">&lt;=1k</th>
+              <th>观察</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="4"><strong>TAYACICY</strong></td><td>2026-03</td><td class="num">5</td><td class="num">2</td><td class="num">9</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td>首月分布较散，10k-50k 为主。</td></tr>
+            <tr><td>2026-04</td><td class="num">3</td><td class="num">2</td><td class="num">10</td><td class="num">3</td><td class="num">0</td><td class="num">1</td><td>继续集中在 10k-50k。</td></tr>
+            <tr><td>2026-05</td><td class="num">3</td><td class="num">1</td><td class="num">11</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td>10k-50k 是核心出单层。</td></tr>
+            <tr><td>2026-06</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td>低频补充。</td></tr>
+
+            <tr><td rowspan="5"><strong>CATLINK</strong></td><td>2026-02</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td>小范围测试。</td></tr>
+            <tr><td>2026-03</td><td class="num">2</td><td class="num">5</td><td class="num">16</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td>10k-50k 贡献绝对核心。</td></tr>
+            <tr><td>2026-04</td><td class="num">3</td><td class="num">3</td><td class="num">11</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td>仍以 10k-50k 为主。</td></tr>
+            <tr><td>2026-05</td><td class="num">2</td><td class="num">1</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td>达人池收缩。</td></tr>
+            <tr><td>2026-06</td><td class="num">1</td><td class="num">1</td><td class="num">5</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td>长尾维护。</td></tr>
+
+            <tr><td rowspan="3"><strong>Oneisall</strong></td><td>2026-04</td><td class="num">1</td><td class="num">0</td><td class="num">6</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td>10k-50k 与 5k-10k 起效。</td></tr>
+            <tr><td>2026-05</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">8</td><td class="num">4</td><td class="num">0</td><td>5k-50k 是主力。</td></tr>
+            <tr><td>2026-06</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td>只剩复投，新增不足。</td></tr>
+
+            <tr><td rowspan="4"><strong>PetPivot</strong></td><td>2026-03</td><td class="num">27</td><td class="num">1</td><td class="num">8</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td>首月大量头部和中腰部一起铺。</td></tr>
+            <tr><td>2026-04</td><td class="num">10</td><td class="num">3</td><td class="num">11</td><td class="num">4</td><td class="num">2</td><td class="num">0</td><td>头部减少，中腰部延续。</td></tr>
+            <tr><td>2026-05</td><td class="num">16</td><td class="num">7</td><td class="num">27</td><td class="num">7</td><td class="num">2</td><td class="num">0</td><td>新增扩张，10k-50k 最多。</td></tr>
+            <tr><td>2026-06</td><td class="num">12</td><td class="num">3</td><td class="num">14</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td>继续补新防疲劳。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>真实红人粉丝量分层</h2>
+      <p>以下按粉丝量区间统计真实外部红人合作账号，已剔除已确认的品牌官号和营销号：TAYACICY-US、TAYACICY-Home、CATLINK Global、SonBrantley17、Cooper and coco、PetPivot、PetPivot Live / lazycat.clean。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>粉丝区间</th>
+              <th class="num">账号数</th>
+              <th class="num">视频数</th>
+              <th class="num">播放量</th>
+              <th class="num">视频归因订单</th>
+              <th class="num">视频归因销售额</th>
+              <th>判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="6"><strong>TAYACICY</strong></td><td>&gt;100k</td><td class="num">11</td><td class="num">15</td><td class="num">1,742,995</td><td class="num">188</td><td class="num">$24,693</td><td>有出单，但不是唯一核心。</td></tr>
+            <tr><td>50k-100k</td><td class="num">3</td><td class="num">8</td><td class="num">36,956</td><td class="num">28</td><td class="num">$3,944</td><td>样本少，效率一般。</td></tr>
+            <tr><td>10k-50k</td><td class="num">27</td><td class="num">39</td><td class="num">6,467,682</td><td class="num">274</td><td class="num">$35,871</td><td>核心出单层，适合小壹重点参考。</td></tr>
+            <tr><td>5k-10k</td><td class="num">12</td><td class="num">17</td><td class="num">548,430</td><td class="num">27</td><td class="num">$3,657</td><td>可作为低成本测试层。</td></tr>
+            <tr><td>1k-5k</td><td class="num">5</td><td class="num">5</td><td class="num">4,364</td><td class="num">6</td><td class="num">$893</td><td>长尾补充。</td></tr>
+            <tr><td>&lt;=1k</td><td class="num">1</td><td class="num">5</td><td class="num">2,476</td><td class="num">1</td><td class="num">$150</td><td>不建议优先投样。</td></tr>
+
+            <tr><td rowspan="6"><strong>CATLINK</strong></td><td>&gt;100k</td><td class="num">8</td><td class="num">11</td><td class="num">110,129</td><td class="num">27</td><td class="num">$5,257</td><td>头部账号贡献不突出。</td></tr>
+            <tr><td>50k-100k</td><td class="num">7</td><td class="num">26</td><td class="num">291,896</td><td class="num">54</td><td class="num">$11,067</td><td>适合作为测评补充。</td></tr>
+            <tr><td>10k-50k</td><td class="num">36</td><td class="num">84</td><td class="num">3,218,089</td><td class="num">496</td><td class="num">$98,146</td><td>绝对核心层，Mama J、Soul Aligned 等集中在此。</td></tr>
+            <tr><td>5k-10k</td><td class="num">7</td><td class="num">9</td><td class="num">15,710</td><td class="num">0</td><td class="num">$0</td><td>本组无明显出单。</td></tr>
+            <tr><td>1k-5k</td><td class="num">2</td><td class="num">2</td><td class="num">3,298</td><td class="num">1</td><td class="num">$208</td><td>低优先级。</td></tr>
+            <tr><td>&lt;=1k</td><td class="num">1</td><td class="num">3</td><td class="num">357,647</td><td class="num">6</td><td class="num">$1,194</td><td>个别账号异常，不作为主要策略。</td></tr>
+
+            <tr><td rowspan="6"><strong>Oneisall</strong></td><td>&gt;100k</td><td class="num">1</td><td class="num">1</td><td class="num">9,938</td><td class="num">3</td><td class="num">$812</td><td>头部不是核心。</td></tr>
+            <tr><td>50k-100k</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td>无样本。</td></tr>
+            <tr><td>10k-50k</td><td class="num">13</td><td class="num">33</td><td class="num">1,637,595</td><td class="num">561</td><td class="num">$398,155</td><td>核心高价值层，eMac、CARLY 等贡献大。</td></tr>
+            <tr><td>5k-10k</td><td class="num">8</td><td class="num">25</td><td class="num">1,979,434</td><td class="num">601</td><td class="num">$325,758</td><td>非常强，Leo &amp; Simba 等低粉高效账号值得重点复制。</td></tr>
+            <tr><td>1k-5k</td><td class="num">4</td><td class="num">8</td><td class="num">220,593</td><td class="num">68</td><td class="num">$32,903</td><td>可做真实用户层。</td></tr>
+            <tr><td>&lt;=1k</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td>无样本。</td></tr>
+
+            <tr><td rowspan="6"><strong>PetPivot</strong></td><td>&gt;100k</td><td class="num">53</td><td class="num">122</td><td class="num">20,775,503</td><td class="num">4,537</td><td class="num">$696,884</td><td>头部矩阵很强，负责爆发和声量。</td></tr>
+            <tr><td>50k-100k</td><td class="num">10</td><td class="num">25</td><td class="num">1,628,198</td><td class="num">561</td><td class="num">$89,014</td><td>中头部有效补充。</td></tr>
+            <tr><td>10k-50k</td><td class="num">52</td><td class="num">95</td><td class="num">14,107,896</td><td class="num">2,743</td><td class="num">$415,981</td><td>规模化核心池，适合小壹重点复制。</td></tr>
+            <tr><td>5k-10k</td><td class="num">16</td><td class="num">22</td><td class="num">2,475,368</td><td class="num">403</td><td class="num">$60,578</td><td>低粉高效，适合性价比测试。</td></tr>
+            <tr><td>1k-5k</td><td class="num">8</td><td class="num">10</td><td class="num">615,283</td><td class="num">104</td><td class="num">$16,308</td><td>可补充 UGC 和真实评论。</td></tr>
+            <tr><td>&lt;=1k</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">$0</td><td>无样本。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>小壹选人结论：</strong>优先级建议为 10k-50k &gt; 5k-10k &gt; 50k-100k &gt; &gt;100k &gt; 1k-5k。大号可以制造声量，但从 Oneisall 和 TAYACICY 看，真正高性价比出单常出现在 5k-50k 的真实猫宠/家庭账号。
+      </div>
+    </section>
+
+    <section>
+      <h2>各品牌高销量视频素材</h2>
+      <p>以下按“视频归因销量”排序，展示每个品牌当前可见素材中的高销量视频。播放量、订单、销售额、累计消耗均为该条视频截至导出时的累计表现；账号类型按已确认口径标注。</p>
+
+      <h3 style="margin-top: 16px;">TAYACICY</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>发布时间</th>
+              <th>账号</th>
+              <th>类型</th>
+              <th class="num">播放量</th>
+              <th class="num">订单</th>
+              <th class="num">销售额</th>
+              <th class="num">累计消耗</th>
+              <th>素材标题/链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-05-15</td><td>@dorm811<br>Gimbles &amp; Dorm</td><td><span class="pill green">真实红人</span></td><td class="num">143,800</td><td class="num">78</td><td class="num">$10,362</td><td class="num">$2,952</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@dorm811/video/7640131440566422815">#catparentsoftiktok #catmomsoftiktok</a></td></tr>
+            <tr><td>2026-03-06</td><td>@nataliia.sahm<br>Nataliia | SAHM</td><td><span class="pill green">真实红人</span></td><td class="num">19,200</td><td class="num">62</td><td class="num">$9,161</td><td class="num">$0</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@nataliia.sahm/video/7613826682075548958">This automatic litter box makes cleaning so much easier...</a></td></tr>
+            <tr><td>2026-04-12</td><td>@maddealswithmadi<br>Madi I</td><td><span class="pill green">真实红人</span></td><td class="num">1,100,000</td><td class="num">56</td><td class="num">$6,391</td><td class="num">$2,090</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@maddealswithmadi/video/7627630719879122207">Words can't describe the relief...</a></td></tr>
+            <tr><td>2026-04-24</td><td>@ohhhhhhlivia<br>Olivia Jane</td><td><span class="pill green">真实红人</span></td><td class="num">1,675,231</td><td class="num">49</td><td class="num">$6,558</td><td class="num">$1,884</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@ohhhhhhlivia/video/7632006531629862158">Don't touch it. #tayacicy</a></td></tr>
+            <tr><td>2026-05-12</td><td>@dorm811<br>Gimbles &amp; Dorm</td><td><span class="pill green">真实红人</span></td><td class="num">824,100</td><td class="num">46</td><td class="num">$5,904</td><td class="num">$1,798</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@dorm811/video/7638863162707561758">#petlovers #summervibes #tiktokshopmemorialday</a></td></tr>
+            <tr><td>2026-04-15</td><td>@brooktheshopaholic<br>brooktheshopaholic</td><td><span class="pill green">真实红人</span></td><td class="num">51,000</td><td class="num">21</td><td class="num">$2,663</td><td class="num">$786</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@brooktheshopaholic/video/7628769029511040287">No scooping, no smell...</a></td></tr>
+            <tr><td>2026-03-06</td><td>@bkalino<br>Brittany</td><td><span class="pill green">真实红人</span></td><td class="num">8,829</td><td class="num">21</td><td class="num">$3,166</td><td class="num">$0</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bkalino/video/7613772178907008286">POV: you finally upgraded to a self-cleaning litter box...</a></td></tr>
+            <tr><td>2026-05-14</td><td>@bkalino<br>Brittany</td><td><span class="pill green">真实红人</span></td><td class="num">885,700</td><td class="num">12</td><td class="num">$1,404</td><td class="num">$456</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bkalino/video/7639422864617147678">Cat owners will understand this...</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 20px;">CATLINK</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>发布时间</th>
+              <th>账号</th>
+              <th>类型</th>
+              <th class="num">播放量</th>
+              <th class="num">订单</th>
+              <th class="num">销售额</th>
+              <th class="num">累计消耗</th>
+              <th>素材标题/链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-03-29</td><td>@mamajcreates<br>Mama J</td><td><span class="pill green">真实红人</span></td><td class="num">1,300,000</td><td class="num">185</td><td class="num">$35,775</td><td class="num">$10,082</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@mamajcreates/video/7622372395894033677">After about a month of owning my CatLink...</a></td></tr>
+            <tr><td>2026-03-25</td><td>@mamajcreates<br>Mama J</td><td><span class="pill green">真实红人</span></td><td class="num">1,300,000</td><td class="num">168</td><td class="num">$33,388</td><td class="num">$8,049</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@mamajcreates/video/7621002707209309454">The dirty truth...</a></td></tr>
+            <tr><td>2026-03-20</td><td>@soul_aligned_<br>Soul Aligned</td><td><span class="pill green">真实红人</span></td><td class="num">308,000</td><td class="num">66</td><td class="num">$13,323</td><td class="num">$3,324</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@soul_aligned_/video/7619119825176104205">#autolitterbox #catessentials #catsoftiktok</a></td></tr>
+            <tr><td>2026-02-18</td><td>@itscookiecat<br>Cookie Cat</td><td><span class="pill green">真实红人</span></td><td class="num">96,900</td><td class="num">25</td><td class="num">$5,223</td><td class="num">$173</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@itscookiecat/video/7608040883170135309">That's how I found out about this box...</a></td></tr>
+            <tr><td>2026-04-06</td><td>@itscookiecat<br>Cookie Cat</td><td><span class="pill green">真实红人</span></td><td class="num">30,600</td><td class="num">14</td><td class="num">$2,776</td><td class="num">$753</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@itscookiecat/video/7625669377341394189">CATLCOOKIE10 for $10 off...</a></td></tr>
+            <tr><td>2026-05-27</td><td>@hilaryyusko<br>Hilary | Honest Reviews</td><td><span class="pill green">真实红人</span></td><td class="num">29,200</td><td class="num">13</td><td class="num">$2,772</td><td class="num">$696</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@hilaryyusko/video/7643946457002741023">#cat #catlink #autocatbox</a></td></tr>
+            <tr><td>2026-05-27</td><td>@sonbrantley17<br>SonBrantley17</td><td><span class="pill warn">营销号</span></td><td class="num">318,100</td><td class="num">12</td><td class="num">$2,404</td><td class="num">$830</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@sonbrantley17/video/7644600235305520398">automatic cat litter box...</a></td></tr>
+            <tr><td>2026-04-24</td><td>@introvertedcatlady<br>Kristin</td><td><span class="pill green">真实红人</span></td><td class="num">22,200</td><td class="num">12</td><td class="num">$2,442</td><td class="num">$710</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@introvertedcatlady/video/7632178338173439263">Best safety feature to ensure that your cats are safe...</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 20px;">Oneisall</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>发布时间</th>
+              <th>账号</th>
+              <th>类型</th>
+              <th class="num">播放量</th>
+              <th class="num">订单</th>
+              <th class="num">销售额</th>
+              <th class="num">累计消耗</th>
+              <th>素材标题/链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-05-11</td><td>@leo_and_simba<br>Leo &amp; Simba</td><td><span class="pill green">真实红人</span></td><td class="num">482,400</td><td class="num">180</td><td class="num">$144,065</td><td class="num">$38,330</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@leo_and_simba/video/7638418309242768671">Self-cleaning litter box made things easier...</a></td></tr>
+            <tr><td>2026-05-04</td><td>@emac.bulldogs<br>eMac Bulldogs</td><td><span class="pill green">真实红人</span></td><td class="num">495,000</td><td class="num">161</td><td class="num">$151,919</td><td class="num">$42,652</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@emac.bulldogs/video/7636008156463648013">Nice new automatic litter box, perfect for bigger cats...</a></td></tr>
+            <tr><td>2026-04-23</td><td>@leo_and_simba<br>Leo &amp; Simba</td><td><span class="pill green">真实红人</span></td><td class="num">309,300</td><td class="num">104</td><td class="num">$64,052</td><td class="num">$18,861</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@leo_and_simba/video/7631768776995917086">Open-top design feels safer...</a></td></tr>
+            <tr><td>2026-05-30</td><td>@petunia8564<br>Wendi</td><td><span class="pill green">真实红人</span></td><td class="num">338,800</td><td class="num">91</td><td class="num">$23,202</td><td class="num">$6,371</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@petunia8564/video/7645453208093052174">Brand new XL automatic litter box is huge...</a></td></tr>
+            <tr><td>2026-04-29</td><td>@carlyma93<br>CARLY</td><td><span class="pill green">真实红人</span></td><td class="num">268,500</td><td class="num">76</td><td class="num">$49,035</td><td class="num">$14,136</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@carlyma93/video/7634190674862017822">@oneisallofficial #automaticlitterbox</a></td></tr>
+            <tr><td>2026-05-21</td><td>@leeleenc29<br>leeleenc29</td><td><span class="pill green">真实红人</span></td><td class="num">223,600</td><td class="num">73</td><td class="num">$20,894</td><td class="num">$6,303</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@leeleenc29/video/7642077917899427102">Replying to @Flipp</a></td></tr>
+            <tr><td>2026-05-31</td><td>@leo_and_simba<br>Leo &amp; Simba</td><td><span class="pill green">真实红人</span></td><td class="num">122,551</td><td class="num">62</td><td class="num">$15,865</td><td class="num">$4,759</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@leo_and_simba/video/7645747174990564639">Automatic litter box comparison...</a></td></tr>
+            <tr><td>2026-05-03</td><td>@mytayloredlifestyle<br>Mytayloredlifestyle</td><td><span class="pill green">真实红人</span></td><td class="num">210,700</td><td class="num">57</td><td class="num">$54,705</td><td class="num">$0</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@mytayloredlifestyle/video/7635458792297221406">The full silicone cover is so helpful...</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 20px;">PetPivot</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>发布时间</th>
+              <th>账号</th>
+              <th>类型</th>
+              <th class="num">播放量</th>
+              <th class="num">订单</th>
+              <th class="num">销售额</th>
+              <th class="num">累计消耗</th>
+              <th>素材标题/链接</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-04-08</td><td>@coltomn<br>Colton</td><td><span class="pill green">真实红人</span></td><td class="num">2,300,000</td><td class="num">797</td><td class="num">$115,178</td><td class="num">$32,688</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@coltomn/video/7626172658308238605">When you get sick of scooping everyday...</a></td></tr>
+            <tr><td>2026-03-19</td><td>@fluffyfinds1<br>Fluffy Finds</td><td><span class="pill green">真实红人</span></td><td class="num">4,600,000</td><td class="num">719</td><td class="num">$105,479</td><td class="num">$30,991</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@fluffyfinds1/video/7618649380060482847">Replying to @Bawskee2 lots of cats do this...</a></td></tr>
+            <tr><td>2026-04-26</td><td>@coltomn<br>Colton</td><td><span class="pill green">真实红人</span></td><td class="num">1,831,099</td><td class="num">584</td><td class="num">$89,435</td><td class="num">$30,062</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@coltomn/video/7632921962410544414">They were mad until I showed them this...</a></td></tr>
+            <tr><td>2026-04-10</td><td>@dorm811<br>Gimbles &amp; Dorm</td><td><span class="pill green">真实红人</span></td><td class="num">1,424,974</td><td class="num">413</td><td class="num">$61,522</td><td class="num">$17,325</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@dorm811/video/7627124414068444447">There's a new one now?</a></td></tr>
+            <tr><td>2026-03-02</td><td>@oranotrita<br>ORA</td><td><span class="pill green">真实红人</span></td><td class="num">2,700,000</td><td class="num">367</td><td class="num">$55,615</td><td class="num">$14,974</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@oranotrita/video/7612577700351331614">PetPivot released their new AutoScooper 12...</a></td></tr>
+            <tr><td>2026-05-08</td><td>@bradsmakingcents<br>BMC_bradsmakingcents</td><td><span class="pill green">真实红人</span></td><td class="num">1,111,594</td><td class="num">342</td><td class="num">$54,611</td><td class="num">$14,492</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bradsmakingcents/video/7637538796724063502">A better way! #Autoscooper12</a></td></tr>
+            <tr><td>2026-04-01</td><td>@mamirosetv<br>Mami Rose</td><td><span class="pill green">真实红人</span></td><td class="num">900,700</td><td class="num">272</td><td class="num">$38,745</td><td class="num">$9,807</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@mamirosetv/video/7623547932800781598">Asi cualquiera tiene un gato...</a></td></tr>
+            <tr><td>2026-04-03</td><td>@headmasterpq<br>Headmaster</td><td><span class="pill green">真实红人</span></td><td class="num">712,900</td><td class="num">244</td><td class="num">$36,990</td><td class="num">$10,522</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@headmasterpq/video/7624477373588688159">Birthday present for my cat...</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>内容卖点拆解</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>高转化内容共同点</h3>
+          <ul>
+            <li><strong>真实问题开场：</strong>不想铲屎、异味、忙到没时间清理、多猫家庭压力。</li>
+            <li><strong>开放式安全感：</strong>比封闭舱更宽敞，猫更愿意进去，主人更安心。</li>
+            <li><strong>大猫/多猫场景：</strong>适合 bigger cats、multi-cat households，这是高频转化点。</li>
+            <li><strong>易清洁可视化：</strong>可拆洗、无死角、不用搬出去冲洗，适合做强画面对比。</li>
+            <li><strong>竞品替代：</strong>比某些封闭式或旧款更安全、更好清理、更少味道。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>不建议小壹主打的内容</h3>
+          <ul>
+            <li>纯产品功能罗列，没有猫、主人、异味或清理痛点。</li>
+            <li>品牌官方口吻太重，像广告说明书，缺少真实使用感。</li>
+            <li>只展示外观，不展示“猫进去、自动清理、拆洗、倒垃圾”的完整闭环。</li>
+            <li>只追播放量，不看归因销量和加购转化。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>小壹目标与管理层结论</h2>
+      <div class="grid kpi">
+        <div class="card">
+          <div class="kpi-label">三个月销量目标</div>
+          <div class="kpi-value">1000 台</div>
+          <div class="kpi-note">第 1 月 100，第 2 月 300，第 3 月 600</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">目标销售额</div>
+          <div class="kpi-value">$159,990</div>
+          <div class="kpi-note">按 $159.99 零售价测算</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">推广预算</div>
+          <div class="kpi-value">$43,153</div>
+          <div class="kpi-note">红人更重，广告更轻</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">核心打法</div>
+          <div class="kpi-value">红人素材驱动</div>
+          <div class="kpi-note">合作费拿素材，复投拉效率，广告只放大优质素材</div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>一句话判断：</strong>小壹三个月 1000 台的主线不是先大额烧广告，而是先用红人合作费拿到足够多真实素材，筛出 5-8 条能卖货的视频，再把预算集中到已出单达人复投和 ROAS 4.5+ 的素材放大。
+      </div>
+    </section>
+
+    <section>
+      <h2>小壹单台成本盈亏模型</h2>
+      <p>以下按零售价 $159.99 测算。平台手续费按零售价 8% 计，退货准备金按零售价 6% 计；此处未计入达人佣金、仓储费、支付失败损耗、售后补偿、样品寄送和团队运营成本。</p>
+      <div class="grid kpi">
+        <div class="card">
+          <div class="kpi-label">零售价</div>
+          <div class="kpi-value">$159.99</div>
+          <div class="kpi-note">TikTok Shop 售价假设</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">履约前基础成本</div>
+          <div class="kpi-value">$85.89</div>
+          <div class="kpi-note">采购 $56.29 + 头程 $13 + 尾程 $16.60</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">平台与退货预留</div>
+          <div class="kpi-value">$22.40</div>
+          <div class="kpi-note">平台 $12.80 + 退货 $9.60</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">可用于广告和利润</div>
+          <div class="kpi-value">$51.70</div>
+          <div class="kpi-note">不含达人佣金和其他运营成本</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th class="num">金额</th>
+              <th class="num">占零售价</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>零售价</td><td class="num">$159.99</td><td class="num">100.0%</td><td>用户支付商品售价。</td></tr>
+            <tr><td>采购价</td><td class="num">$56.29</td><td class="num">35.2%</td><td>单台采购成本。</td></tr>
+            <tr><td>头程</td><td class="num">$13.00</td><td class="num">8.1%</td><td>入仓/头程物流成本。</td></tr>
+            <tr><td>尾程</td><td class="num">$16.60</td><td class="num">10.4%</td><td>终端配送成本。</td></tr>
+            <tr><td>平台手续费</td><td class="num">$12.80</td><td class="num">8.0%</td><td>按零售价 8% 计。</td></tr>
+            <tr><td>退货准备金</td><td class="num">$9.60</td><td class="num">6.0%</td><td>按零售价 6% 计。</td></tr>
+            <tr><td><strong>广告前贡献毛利</strong></td><td class="num"><strong>$51.70</strong></td><td class="num"><strong>32.3%</strong></td><td>这是单台最多可承受的广告获客成本和利润空间。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>目标利润率</th>
+              <th class="num">目标利润/单</th>
+              <th class="num">可接受 CAC</th>
+              <th class="num">最低 ROAS</th>
+              <th>经营含义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0%，盈亏平衡</td><td class="num">$0.00</td><td class="num">$51.70</td><td class="num">3.09</td><td>ROAS 低于 3.09 基本亏损；还没覆盖达人佣金和运营杂费。</td></tr>
+            <tr><td>5%</td><td class="num">$8.00</td><td class="num">$43.70</td><td class="num">3.66</td><td>可作为冷启动素材放量的最低健康线。</td></tr>
+            <tr><td>10%</td><td class="num">$16.00</td><td class="num">$35.70</td><td class="num">4.48</td><td>建议作为小壹日常投流素材的保守目标。</td></tr>
+            <tr><td>15%</td><td class="num">$24.00</td><td class="num">$27.70</td><td class="num">5.78</td><td>能覆盖更多售后、达人样品和运营波动，较稳健。</td></tr>
+            <tr><td>20%</td><td class="num">$32.00</td><td class="num">$19.70</td><td class="num">8.12</td><td>适合成熟期强盈利素材，不适合冷启动硬性要求。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warning">
+        <strong>投放判断线：</strong>小壹在 $159.99 售价下，素材 ROAS 至少要跑到 3.1 才接近盈亏平衡；考虑达人佣金、样品、仓储和售后，建议把可放量素材的最低目标定在 ROAS 4.5 以上。ROAS 3.1-4.5 的素材可以小预算测试或复剪优化，不建议直接大幅放量。
+      </div>
+    </section>
+
+    <section>
+      <h2>3 个月 1000 台推广预算</h2>
+      <p>预算按“红人更重、广告更轻”的打法设计。样品成本按采购价 $56.29 + 头程 $13.00 + 尾程 $16.60 = <strong>$85.89/台</strong> 计；达人联盟佣金建议单独按 TikTok Shop 实际佣金政策结算，不提前并入固定预算。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>3 个月目标</th>
+              <th class="num">数量</th>
+              <th>执行含义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>销量目标</strong></td>
+              <td class="num">1000 台</td>
+              <td>第 1 月 100 台，第 2 月 300 台，第 3 月 600 台。</td>
+            </tr>
+            <tr>
+              <td><strong>销售额目标</strong></td>
+              <td class="num">$159,990</td>
+              <td>按 $159.99 零售价测算。</td>
+            </tr>
+            <tr>
+              <td><strong>目标视频数</strong></td>
+              <td class="num">120-155 条</td>
+              <td>第 1 月 30-40 条，第 2 月 45-55 条，第 3 月 45-60 条。</td>
+            </tr>
+            <tr>
+              <td><strong>核心复投达人</strong></td>
+              <td class="num">3-5 个</td>
+              <td>只复投已出单、可稳定输出评论回复/对比/场景变体的达人。</td>
+            </tr>
+            <tr>
+              <td><strong>推广预算</strong></td>
+              <td class="num">$43,153</td>
+              <td>只包含红人样品成本、红人合作费用、红人复投、广告推广四项。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>3 个月预算项</th>
+              <th class="num">金额</th>
+              <th>计算方式/用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>红人样品成本</td><td class="num">$5,153</td><td>60 台 x $85.89，用于真实红人、测评号、猫宠账号寄样。</td></tr>
+            <tr><td>红人合作费用</td><td class="num">$15,000</td><td>提高合作费占比，用于拿到更多真实达人素材和优质测评内容。</td></tr>
+            <tr><td>红人复投</td><td class="num">$8,000</td><td>给已出单达人追加二拍、三拍、评论回复视频和对比视频。</td></tr>
+            <tr><td>广告推广</td><td class="num">$15,000</td><td>只放大已验证素材，先批 $15k；ROAS 连续稳定 4.5+ 再追加。</td></tr>
+            <tr><td><strong>合计</strong></td><td class="num"><strong>$43,153</strong></td><td>建议内部审批按 <strong>$43k-$45k</strong> 申请；不含佣金、直播、营销号、剪辑运营和备用金。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top: 20px;">推荐版按粉丝量分配</h3>
+      <p>达人粉丝量按你给的区间划分：&gt;100k、50k-100k、10k-50k、5k-10k、1k-5k、&lt;=1k。小壹冷启动不建议只追大粉丝账号，核心应放在 10k-50k 和 5k-10k 的真实猫宠/测评达人。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>粉丝区间</th>
+              <th>达人定位</th>
+              <th class="num">建议合作账号</th>
+              <th class="num">基础合作费/账号</th>
+              <th class="num">合作/复投预留</th>
+              <th>合作策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>&gt;100k</td><td>头部/强曝光达人</td><td class="num">3-5</td><td class="num">$1,000-$2,500+</td><td class="num">$7,000</td><td>只选强猫宠、强测评或已卖过同类产品的账号；不做纯曝光投放。</td></tr>
+            <tr><td>50k-100k</td><td>中头部垂类达人</td><td class="num">5-8</td><td class="num">$500-$1,000</td><td class="num">$5,000</td><td>适合做开箱、对比、评论回复视频，优先绑定佣金和复投条款。</td></tr>
+            <tr><td>10k-50k</td><td>核心测试池</td><td class="num">18-25</td><td class="num">$200-$500</td><td class="num">$8,000</td><td>小壹最重要的出单测试层，重点覆盖大猫、多猫、懒人、清洁痛点。</td></tr>
+            <tr><td>5k-10k</td><td>高性价比真实用户</td><td class="num">15-20</td><td class="num">$0-$200</td><td class="num">$2,500</td><td>以样品 + 佣金为主，筛真实养猫家庭和愿意多拍的账号。</td></tr>
+            <tr><td>1k-5k</td><td>长尾种草/UGC</td><td class="num">8-12</td><td class="num">$0-$100</td><td class="num">$500</td><td>用于补充真实评论和场景素材，不作为主要出单来源。</td></tr>
+            <tr><td>&lt;=1k</td><td>低优先级</td><td class="num">0-3</td><td class="num">$0</td><td class="num">$0</td><td>除非账号内容很真实或能提供优质 UGC，否则不建议消耗样品。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top: 14px;">
+        <div class="card">
+          <h3>推荐版 0-30 天</h3>
+          <ul>
+            <li>寄样 40 台，目标上线 35-45 条视频。</li>
+            <li>内容方向覆盖大猫、多猫、易清洁、开放式安全、懒人不铲屎。</li>
+            <li>素材放大预算控制在 $8k-$10k，只做筛选，不急着放量。</li>
+            <li>筛出 5-8 条进入复剪池，判断标准是订单、评论购买意图和 ROAS。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>推荐版 31-60 天</h3>
+          <ul>
+            <li>追加寄样 20 台，重点补充同类高潜达人。</li>
+            <li>复投 2-3 个已出单达人，每人追加 2-4 条视频。</li>
+            <li>素材放大预算集中到 $15k-$17k，优先投 ROAS 4.5 以上素材。</li>
+            <li>不在本预算内单独计算直播/营销号费用；若后续要做直播承接，另行立项。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warning">
+        <strong>预算使用纪律：</strong>首月不要把红人合作费用平均撒给所有达人。红人样品负责铺测试面，红人合作费给重点账号，红人复投只给已出单账号，广告推广只给已验证素材。若 30 天内没有 ROAS 4.5 以上素材，优先改脚本、优惠和商品页，不建议直接加广告预算。
+      </div>
+    </section>
+
+    <section>
+      <h2>3 个月卖到 1000 台的 TK 推广节奏</h2>
+      <p>目标：小壹开放式猫砂盆在 TikTok Shop 3 个月累计卖到 1000 台。按 $159.99 零售价测算，1000 台销售额约 <strong>$159,990</strong>，广告前贡献毛利约 <strong>$51,701</strong>。这版计划采用“红人更重、广告更轻”的起量打法，四项推广预算控制在 <strong>$43,153</strong>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>月份</th>
+              <th class="num">销量目标</th>
+              <th class="num">累计目标</th>
+              <th class="num">目标视频数</th>
+              <th class="num">新增样品</th>
+              <th class="num">核心动作</th>
+              <th>判断标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第 1 月：测试期</strong></td>
+              <td class="num">100 台</td>
+              <td class="num">100 台</td>
+              <td class="num">30-40 条</td>
+              <td class="num">35 台</td>
+              <td>快速铺真实红人，覆盖 5 个内容角度：大猫、多猫、易清洁、开放式安全、懒人不铲屎。</td>
+              <td>至少跑出 3 条有订单素材；若没有，先改脚本/优惠/商品页，不加预算。</td>
+            </tr>
+            <tr>
+              <td><strong>第 2 月：放大期</strong></td>
+              <td class="num">300 台</td>
+              <td class="num">400 台</td>
+              <td class="num">45-55 条</td>
+              <td class="num">15 台</td>
+              <td>复投第 1 月出单达人，同时新增 15-20 个相似合作达人，扩大 10k-50k 和 5k-10k 红人池，广告集中放大 3-5 条素材。</td>
+              <td>素材 ROAS 稳定 4.5 以上；至少形成 2 个可连续复投达人。</td>
+            </tr>
+            <tr>
+              <td><strong>第 3 月：冲量期</strong></td>
+              <td class="num">600 台</td>
+              <td class="num">1000 台</td>
+              <td class="num">45-60 条</td>
+              <td class="num">10 台</td>
+              <td>把预算集中到已验证素材和复投达人，同时新增 10-15 个补充合作达人，围绕爆款素材做评论回复、对比、场景变体。</td>
+              <td>广告 CAC 尽量压到 $15-$20；低于 ROAS 4.5 的素材停止放量。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>3 个月预算项</th>
+              <th class="num">金额</th>
+              <th>节奏分配</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>红人样品成本</td><td class="num">$5,153</td><td>共 60 台样品：第 1 月 35 台，第 2 月 15 台，第 3 月 10 台。</td></tr>
+            <tr><td>红人合作费用</td><td class="num">$15,000</td><td>主要给 10k-50k、50k-100k 和少量 &gt;100k 的重点账号；普通长尾账号以样品 + 佣金为主。</td></tr>
+            <tr><td>红人复投</td><td class="num">$8,000</td><td>只给已出单达人，重点做二拍、三拍、评论回复视频和对比视频。</td></tr>
+            <tr><td>广告推广</td><td class="num">$15,000</td><td>第 1 月 $3k，第 2 月 $5k，第 3 月 $7k；只投已验证素材。</td></tr>
+            <tr><td><strong>合计</strong></td><td class="num"><strong>$43,153</strong></td><td>约等于 $43/台推广成本；更适合在起量同时保留利润空间，未包含达人佣金和额外运营费用。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top: 14px;">
+        <div class="card">
+          <h3>月度视频结构</h3>
+          <ul>
+            <li>第 1 月：70% 新达人测试，30% 品牌/营销号承接素材。</li>
+            <li>第 2 月：50% 新达人测试，30% 核心达人复投，20% 爆款素材变体。</li>
+            <li>第 3 月：20% 新达人补充，50% 核心达人复投，30% 爆款素材变体。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>销量达成红线</h3>
+          <ul>
+            <li>第 1 月低于 50 台：不要加广告，先修正脚本、价格优惠和商品页。</li>
+            <li>第 2 月累计低于 250 台：说明复投素材不够强，暂停大额放量。</li>
+            <li>第 3 月广告 ROAS 低于 4.5：停止加广告预算，优先保现金流。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warning">
+        <strong>重要提醒：</strong>如果要求 3 个月卖 1000 台同时保证 10% 净利，四项推广总预算需要压到约 $35.7k 以内，难度很高。当前 $43.2k 方案更适合“先把 TK 起量跑通，同时尽量保留利润空间”；广告预算先按 $15k 控制，只有 ROAS 连续稳定 4.5+ 才追加。
+      </div>
+    </section>
+
+    <section>
+      <h2>3 个月执行动作细则</h2>
+      <div class="split">
+        <div>
+          <div class="timeline">
+            <div class="step">
+              <div class="time">0-14 天</div>
+              <div>
+                <h3>搭建素材池和红人池</h3>
+                <p>目标不是立刻追 ROI，而是快速找到能讲清楚“开放式、大空间、易清洁、安全、适合多猫”的红人和脚本。</p>
+                <ul>
+                  <li>邀约 35-45 个达人，优先猫宠、家庭、测评、TikTok Shop deal 账号。</li>
+                  <li>首批上线 15-20 条视频，内容角度分 5 类：大猫、多猫、异味、懒人、竞品替代。</li>
+                  <li>每条视频必须挂车，标题/口播明确 current deals、coupon、tap cart。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step">
+              <div class="time">15-30 天</div>
+              <div>
+                <h3>筛出可投素材</h3>
+                <p>用自然表现和小预算放大筛选，不要平均撒预算。</p>
+                <ul>
+                  <li>第 1 月累计上线 30-40 条视频，至少 20 个不同达人。</li>
+                  <li>筛选标准：归因出单、CTR、CVR、评论问题质量、素材可复剪程度。</li>
+                  <li>保留 5-8 条素材进入放大池，淘汰纯播放高但不出单的视频。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step">
+              <div class="time">31-60 天</div>
+              <div>
+                <h3>重投和复投核心达人</h3>
+                <p>复制 Oneisall 和 PetPivot 的关键动作：核心达人反复拍，爆款素材持续投。</p>
+                <ul>
+                  <li>把 2-3 个已出单达人变成复投账号，每人追加 2-4 条脚本变体。</li>
+                  <li>新增 15-20 个同类型合作达人，优先复制已出单账号的粉丝等级、内容场景和脚本结构。</li>
+                  <li>广告预算只集中到 3-5 条 ROAS 稳定素材，逐日小幅放量。</li>
+                  <li>第 2 月目标卖到 300 台，累计达到 400 台。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step">
+              <div class="time">61-90 天</div>
+              <div>
+                <h3>冲刺 1000 台</h3>
+                <p>第 3 月不再平均测试，把红人复投和广告推广集中到已验证素材，同时保留少量新达人补充，避免内容断档。</p>
+                <ul>
+                  <li>维持每周 12-15 条达人视频，优先核心达人复投和爆款素材变体。</li>
+                  <li>新增 10-15 个补充合作达人，重点补 10k-50k 与 5k-10k 的可控成本账号。</li>
+                  <li>建立红人分层：爆款复投、稳定出单、内容测试、品牌背书。</li>
+                  <li>第 3 月目标卖到 600 台，累计达到 1000 台。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="card">
+          <h3>小壹第 1 月目标</h3>
+          <table>
+            <tbody>
+              <tr><td>达人邀约</td><td class="num">35-45 个</td></tr>
+              <tr><td>首月上线视频</td><td class="num">30-40 条</td></tr>
+              <tr><td>有效复投达人</td><td class="num">1-2 个</td></tr>
+              <tr><td>可放大素材池</td><td class="num">3-5 条</td></tr>
+              <tr><td>日常发布频率</td><td class="num">6-10 条/周起步</td></tr>
+              <tr><td>广告推广</td><td class="num">$3k 内</td></tr>
+              <tr><td>销量目标</td><td class="num">100 台</td></tr>
+            </tbody>
+          </table>
+          <div class="callout warning">
+            <strong>止损线：</strong>如果 30 天内没有出现任何可投素材，不要继续扩大达人量；先回到脚本、价格、优惠、商品页信任背书和达人匹配度排查。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <h2>小壹推荐内容矩阵</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>内容方向</th>
+              <th>核心钩子</th>
+              <th>画面必须出现</th>
+              <th>适合达人</th>
+              <th>目标</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>大猫/多猫家庭</strong></td>
+              <td>“Finally one for big cats.”</td>
+              <td>大猫进入、转身、主人对比旧猫砂盆空间</td>
+              <td>猫宠号、多猫家庭号</td>
+              <td>建立开放式大空间心智</td>
+            </tr>
+            <tr>
+              <td><strong>不想铲屎</strong></td>
+              <td>“I got tired of scooping every day.”</td>
+              <td>脏猫砂、自动清理、抽屉倒垃圾</td>
+              <td>家庭生活、懒人家居、宠物日常</td>
+              <td>抓最大痛点，提升转化</td>
+            </tr>
+            <tr>
+              <td><strong>易拆洗</strong></td>
+              <td>“This is the easiest one to deep clean.”</td>
+              <td>拆部件、擦洗、无死角、装回去</td>
+              <td>真实测评、家居清洁号</td>
+              <td>对抗自动猫砂盆“难清洁”顾虑</td>
+            </tr>
+            <tr>
+              <td><strong>开放式安全</strong></td>
+              <td>“I prefer open top because it feels safer.”</td>
+              <td>猫靠近机器停止、开放顶部、主人说明安心感</td>
+              <td>测评号、猫行为内容号</td>
+              <td>对比封闭式竞品，减少安全疑虑</td>
+            </tr>
+            <tr>
+              <td><strong>竞品替代</strong></td>
+              <td>“I tried another one, then switched.”</td>
+              <td>旧款痛点、切换后使用、评论区答疑</td>
+              <td>有真实养猫经验的测评号</td>
+              <td>抢竞品用户和犹豫用户</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>执行检查清单</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>每周必须看</h3>
+          <ul>
+            <li>新发视频数、达人数量、复投账号数量。</li>
+            <li>视频归因销量、销售额、ROAS、累计消耗/视频归因单。</li>
+            <li>评论区高频问题：安全、大小、清洗、味道、价格、优惠。</li>
+            <li>商品页转化、评论区购买意图、用户高频疑问。</li>
+            <li>商品页转化：价格、coupon、review、主图和详情页信任点。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>每周必须做</h3>
+          <ul>
+            <li>新增 10-15 条达人视频，冲量期提高到 20 条以上。</li>
+            <li>把出单视频复剪成 3 个 hook 版本继续测试。</li>
+            <li>给已出单达人追加同题材二拍或三拍。</li>
+            <li>把评论区问题转成新脚本。</li>
+            <li>把当周出单素材里的核心卖点同步到商品页、评论回复和后续达人脚本。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>最终建议</h2>
+      <div class="callout">
+        <strong>小壹三个月 1000 台的执行策略是：</strong>第 1 月用红人合作费和样品拿到 30-40 条真实素材，第 2 月复投已出单达人并放大 3-5 条 ROAS 稳定素材，第 3 月集中资源冲刺 600 台。预算结构要红人更重、广告更轻，先把真实素材和复投达人跑出来，再加广告。
+      </div>
+      <p style="margin-top: 14px;">本版主预算为 $43,153：红人样品 $5,153、红人合作 $15,000、红人复投 $8,000、广告推广 $15,000。广告预算不是必须花完，只有当素材 ROAS 连续稳定 4.5+ 时才继续追加。</p>
+      <p class="source">数据来源：FastMoss 商品关联视频导出与商品详情页数据总览导出，包括 TAYACICY、CATLINK、Oneisall、PetPivot 四组 Excel 文件。报告只用于内部经营分析，未包含平台后台私密数据。</p>
+    </section>
+  </main>
+</body>
+</html>
