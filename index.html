@@ -99,6 +99,38 @@
       padding: 24px;
     }
 
+    .part-divider {
+      background: #172026;
+      color: #fff;
+      border-color: #172026;
+      box-shadow: none;
+    }
+
+    .part-divider h2 {
+      margin-bottom: 8px;
+    }
+
+    .part-divider p {
+      max-width: 900px;
+      color: #d9e1e7;
+      margin: 0;
+    }
+
+    .part-kicker {
+      color: #91d5dc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .toc-group td {
+      background: #e8f2f4;
+      color: var(--brand);
+      font-weight: 750;
+    }
+
     .grid {
       display: grid;
       gap: 14px;
@@ -330,14 +362,24 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="num">1</td><td>TK 竞品总览与发布节奏</td><td>先看 TAYACICY、CATLINK、Oneisall、PetPivot 如何铺视频、放大素材和承接销量。</td></tr>
-            <tr><td class="num">2</td><td>竞品红人账号、月度复投与高销量素材</td><td>拆真实红人、官号、营销号，按自然月看新增/复投达人、粉丝等级分布和高销量视频。</td></tr>
-            <tr><td class="num">3</td><td>小壹目标与成本边界</td><td>明确 3 个月 1000 台目标、单台成本、盈亏 ROAS 和 CAC 红线。</td></tr>
-            <tr><td class="num">4</td><td>小壹 3 个月预算与节奏</td><td>明确红人样品、红人合作、红人复投、广告推广四项预算和月度目标。</td></tr>
-            <tr><td class="num">5</td><td>执行动作与检查清单</td><td>落到 0-14 天、15-30 天、31-60 天、61-90 天的具体动作和每周复盘项。</td></tr>
+            <tr class="toc-group"><td colspan="3">第一部分：TK 竞品分析</td></tr>
+            <tr><td class="num">1</td><td>竞品总览与打法画像</td><td>先判断 TAYACICY、CATLINK、Oneisall、PetPivot 分别属于哪类推广打法。</td></tr>
+            <tr><td class="num">2</td><td>账号口径拆分</td><td>把真实合作达人、品牌官号、品牌自有营销号拆开，避免误判合作达人效率。</td></tr>
+            <tr><td class="num">3</td><td>发布节奏、销量和广告放大</td><td>按自然月看视频发布周期、订单表现、素材累计消耗和放大强度。</td></tr>
+            <tr><td class="num">4</td><td>红人复投、粉丝分层和高销量素材</td><td>找出哪些账号多次发布、哪些粉丝等级有效，以及高销量视频的内容共性。</td></tr>
+            <tr class="toc-group"><td colspan="3">第二部分：小壹 3 个月 1000 台执行计划</td></tr>
+            <tr><td class="num">5</td><td>目标、成本和盈亏边界</td><td>明确 1000 台目标、单台成本、盈亏 ROAS 和 CAC 红线。</td></tr>
+            <tr><td class="num">6</td><td>预算和月度节奏</td><td>拆红人样品、红人合作、红人复投、广告推广四项预算和月度销量目标。</td></tr>
+            <tr><td class="num">7</td><td>执行动作和检查清单</td><td>落到 0-14 天、15-30 天、31-60 天、61-90 天的具体动作和每周复盘项。</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="part-divider">
+      <div class="part-kicker">Part 1</div>
+      <h2>TK 竞品推广分析</h2>
+      <p>这一部分先回答四个问题：各品牌分别是什么打法，真实合作达人和自有账号各占多少，视频发布与广告放大如何带动销量，以及哪些红人和素材真正贡献订单。</p>
     </section>
 
     <section>
@@ -401,6 +443,159 @@
         </table>
       </div>
       <p class="source">说明：商品销量/销售额采用商品详情页日增量合计；视频归因销量/销售额采用商品关联视频表合计。视频表中的“投放消耗”为单条视频截至导出时的累计消耗，不能还原为自然月实际广告花费；按发布时间聚合时，只能理解为“该月发布素材截至导出时累计获得的投流强度”。两个口径不完全一致，趋势判断优先看商品日增量，素材效率优先看视频归因。</p>
+    </section>
+
+    <section>
+      <h2>各品牌打法拆解</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>TAYACICY：轻投流长尾冷启动</h3>
+          <p><strong>打法：</strong>先用大量中腰部真实红人铺素材，再对有效视频小额加热，靠历史内容、商品页和直播继续承接。</p>
+          <p><strong>节奏：</strong>3 月新增 26 个真实达人，4 月新增 15 个，5 月新增 14 个；4-5 月开始明显增加视频累计消耗，订单从 155 单稳到 203 单。</p>
+          <p><strong>红人结构：</strong>不依赖纯头部，Gimbles &amp; Dorm 仅 1.6 万粉，4 条视频贡献 126 单，是典型的内容匹配高于粉丝量。</p>
+          <p><strong>小壹可学：</strong>适合作为第 1 月冷启动模板，先用中腰部达人低成本筛选素材，再决定复投和广告放大。</p>
+          <p><strong>风险：</strong>放大力度偏轻，6 月发布断档后订单快速下滑，不适合直接照搬去冲 1000 台。</p>
+        </div>
+        <div class="card">
+          <h3>CATLINK：少数测评红人驱动</h3>
+          <p><strong>打法：</strong>启动早、铺量久，但销量主要被少数测评型红人带动，广告也集中放大这些已验证视频。</p>
+          <p><strong>节奏：</strong>3 月发布 65 条视频、24 个新增真实达人，订单冲到 439 单；4-6 月持续补新，但累计消耗和订单同步回落。</p>
+          <p><strong>红人结构：</strong>Mama J 一人贡献 380 单，Cookie Cat、Soul Aligned 辅助，账号集中度高。</p>
+          <p><strong>小壹可学：</strong>测评型脚本、竞品替代、真实使用反馈可以重点复制，尤其适合解释开放式安全和多猫场景。</p>
+          <p><strong>风险：</strong>过度依赖单个核心账号，后续没有第二批强素材时，销量很难持续爬坡。</p>
+        </div>
+        <div class="card">
+          <h3>Oneisall：高消耗短周期爆发</h3>
+          <p><strong>打法：</strong>先用少量营销号/真实红人预热，5 月集中新增达人、复投核心账号，并用高累计消耗强放大爆款素材。</p>
+          <p><strong>节奏：</strong>5 月视频从 15 条放大到 60 条，真实红人视频 50 条，新增真实达人 18 个；当月 59 条视频有投放消耗，订单达到 1005 单。</p>
+          <p><strong>红人结构：</strong>eMac Bulldogs 和 Leo &amp; Simba 两个账号合计贡献 576 单，占 5 月订单约 57%。</p>
+          <p><strong>小壹可学：</strong>第 2 月如果跑出 2-3 个强账号，可以用“核心达人多条复投 + 爆款素材广告放大”快速拉销量。</p>
+          <p><strong>风险：</strong>消耗很重，5 月累计消耗 $163,730；6 月新增达人为 0 后，订单掉到 17 单，说明爆发依赖持续投放和持续补新。</p>
+        </div>
+        <div class="card">
+          <h3>PetPivot：矩阵压制 + 广告放大 + 直播承接</h3>
+          <p><strong>打法：</strong>用最大达人矩阵和最高视频密度制造素材池，再用广告放大爆款视频，同时用直播和店铺承接吃后续转化。</p>
+          <p><strong>节奏：</strong>3 月 66 条、4 月 65 条、5 月 116 条、6 月 53 条，连续高频发布；3-5 月每月都保持 23-50 个新增真实达人。</p>
+          <p><strong>红人结构：</strong>既有 Colton、Fluffy Finds 这类大爆款账号，也有大量中腰部账号持续测试，复投和补新同时存在。</p>
+          <p><strong>小壹可学：</strong>这是三个月 1000 台的上限模型：第 2 月开始必须同时做新增达人、核心达人复投、爆款素材投流和直播/商品页承接。</p>
+          <p><strong>风险：</strong>资源要求最高，视频量、样品、合作费、广告和直播承接都要跟上；只学铺量、不学承接，会很容易浪费素材。</p>
+        </div>
+      </div>
+      <div class="callout warning" style="margin-top: 14px;">
+        <strong>对小壹的打法选择：</strong>冷启动阶段学 TAYACICY 的低成本铺素材；筛出强素材后学 Oneisall 的核心达人复投和广告放大；冲量阶段参考 PetPivot 的矩阵补新和承接闭环。CATLINK 的测评型脚本可以借鉴，但不能让销量过度依赖单个达人。
+      </div>
+    </section>
+
+    <section>
+      <h2>真实合作达人 vs 官号/营销号视频拆分</h2>
+      <p>以下把品牌官号和已确认营销号单独摘出，只看真实外部合作达人对视频数量、订单和累计消耗的贡献。这里的订单为商品关联视频归因订单；累计消耗仍为单条视频截至导出时的累计消耗。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th class="num">真实达人视频</th>
+              <th class="num">官号/营销号视频</th>
+              <th class="num">真实达人账号数</th>
+              <th class="num">官号/营销号账号数</th>
+              <th class="num">真实达人订单</th>
+              <th class="num">官号/营销号订单</th>
+              <th class="num">真实达人累计消耗</th>
+              <th>合作判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TAYACICY</strong></td>
+              <td class="num">89 条 / 82.4%</td>
+              <td class="num">19 条 / 17.6%</td>
+              <td class="num">59</td>
+              <td class="num">2</td>
+              <td class="num">524 / 97.9%</td>
+              <td class="num">11 / 2.1%</td>
+              <td class="num">$13,494</td>
+              <td>真实达人是绝对主力；官号主要做预热和基础内容，几乎不承担出单。</td>
+            </tr>
+            <tr>
+              <td><strong>CATLINK</strong></td>
+              <td class="num">135 条 / 78.9%</td>
+              <td class="num">36 条 / 21.1%</td>
+              <td class="num">61</td>
+              <td class="num">2</td>
+              <td class="num">584 / 92.6%</td>
+              <td class="num">47 / 7.4%</td>
+              <td class="num">$28,521</td>
+              <td>真实测评红人贡献主要销量；官号/营销号有一定承接，但不是增长核心。</td>
+            </tr>
+            <tr>
+              <td><strong>Oneisall</strong></td>
+              <td class="num">67 条 / 77.0%</td>
+              <td class="num">20 条 / 23.0%</td>
+              <td class="num">26</td>
+              <td class="num">1</td>
+              <td class="num">1,233 / 93.8%</td>
+              <td class="num">81 / 6.2%</td>
+              <td class="num">$196,748</td>
+              <td>营销号负责前期预热和承接，5 月爆发主要来自真实达人复投和广告放大。</td>
+            </tr>
+            <tr>
+              <td><strong>PetPivot</strong></td>
+              <td class="num">274 条 / 91.3%</td>
+              <td class="num">26 条 / 8.7%</td>
+              <td class="num">139</td>
+              <td class="num">2</td>
+              <td class="num">8,348 / 98.2%</td>
+              <td class="num">152 / 1.8%</td>
+              <td class="num">$347,280</td>
+              <td>最依赖真实达人矩阵；官号/营销号更多是直播、店铺和品牌承接角色。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>官号/营销号账号</th>
+              <th class="num">视频数</th>
+              <th class="num">订单</th>
+              <th class="num">累计消耗</th>
+              <th>作用判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TAYACICY</strong></td><td>TAYACICY-US、TAYACICY-Home</td><td class="num">19</td><td class="num">11</td><td class="num">$0</td><td>品牌自发内容，提供基础露出和信任背书，出单能力弱。</td></tr>
+            <tr><td><strong>CATLINK</strong></td><td>CATLINK Global、SonBrantley17</td><td class="num">36</td><td class="num">47</td><td class="num">$2,686</td><td>官号与营销号有少量订单，但增长主要靠 Mama J 等真实测评红人。</td></tr>
+            <tr><td><strong>Oneisall</strong></td><td>Cooper and coco</td><td class="num">20</td><td class="num">81</td><td class="num">$13,282</td><td>承担预热和补充素材，但 5 月高增量来自 Leo &amp; Simba、eMac Bulldogs 等真实达人。</td></tr>
+            <tr><td><strong>PetPivot</strong></td><td>PetPivot、PetPivot Live</td><td class="num">26</td><td class="num">152</td><td class="num">$7,036</td><td>更像品牌自有承接号，配合直播和店铺转化，不是短视频爆发主因。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>关键月份</th>
+              <th class="num">真实达人视频</th>
+              <th class="num">官号/营销号视频</th>
+              <th class="num">真实达人订单</th>
+              <th class="num">官号/营销号订单</th>
+              <th>合作情况判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>TAYACICY</strong></td><td>2026-05</td><td class="num">28</td><td class="num">0</td><td class="num">203</td><td class="num">0</td><td>5 月完全靠真实达人视频承接订单，说明外部达人合作是主线。</td></tr>
+            <tr><td><strong>CATLINK</strong></td><td>2026-03</td><td class="num">60</td><td class="num">5</td><td class="num">435</td><td class="num">4</td><td>高峰月几乎全靠真实红人，官号/营销号只是补充。</td></tr>
+            <tr><td><strong>Oneisall</strong></td><td>2026-05</td><td class="num">50</td><td class="num">10</td><td class="num">964</td><td class="num">41</td><td>营销号仍在发，但销量增长由真实达人和付费放大共同驱动。</td></tr>
+            <tr><td><strong>PetPivot</strong></td><td>2026-03</td><td class="num">65</td><td class="num">1</td><td class="num">3,641</td><td class="num">3</td><td>首月爆发几乎完全来自真实达人矩阵，不是品牌号自播自发。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>对小壹的判断：</strong>四个竞品的短视频订单都主要来自真实外部达人，官号/营销号应作为商品页信任、直播承接、评论回复和复剪素材补充，不应计入核心红人合作效率。小壹要 3 个月卖 1000 台，预算和样品应优先给真实合作达人，品牌自有号只负责承接与复用素材。
+      </div>
     </section>
 
     <section>
@@ -888,6 +1083,12 @@
           </ul>
         </div>
       </div>
+    </section>
+
+    <section class="part-divider">
+      <div class="part-kicker">Part 2</div>
+      <h2>小壹三个月 1000 台执行计划</h2>
+      <p>这一部分把竞品结论转成小壹的执行方案：先明确成本和盈亏边界，再拆预算、达人合作节奏、月度销量目标、内容矩阵和每周检查动作。</p>
     </section>
 
     <section>
