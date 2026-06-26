@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok GMV Max 6月广告分析报告</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #5b6472;
+      --line: #d9dee8;
+      --blue: #2563eb;
+      --teal: #047c7a;
+      --green: #16803c;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --soft-blue: #e8efff;
+      --soft-green: #e7f6ed;
+      --soft-amber: #fff2d8;
+      --soft-red: #fde9e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    .page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); line-height: 1.12; letter-spacing: 0; }
+    h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.25; letter-spacing: 0; }
+    h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: 0; }
+    p { margin: 0; color: var(--muted); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
+    .pill { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+    .section { margin-top: 28px; min-width: 0; }
+    .grid { display: grid; gap: 14px; }
+    .grid > * { min-width: 0; }
+    .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .two { grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .value { margin-top: 8px; font-size: 25px; font-weight: 750; line-height: 1.05; }
+    .kpi .sub { margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .summary-list { margin: 0; padding-left: 18px; }
+    .summary-list li { margin: 8px 0; }
+    .callout {
+      border-left: 4px solid var(--teal);
+      background: #eefafa;
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+    .callout strong { color: #075e5d; }
+    .note { color: var(--muted); font-size: 13px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .dot.green { background: var(--green); }
+    .dot.blue { background: var(--blue); }
+    .chart { width: 100%; height: auto; display: block; }
+    .svg-bg { fill: #fff; }
+    .svg-grid { stroke: #e6eaf2; stroke-width: 1; }
+    .svg-axis { stroke: #aab3c2; stroke-width: 1.2; }
+    .svg-label { fill: #687386; font-size: 12px; }
+    .svg-cost { fill: rgba(37, 99, 235, .28); }
+    .svg-revenue { stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-revenue-dot { fill: #fff; stroke: var(--green); stroke-width: 2; }
+    .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .wide table { min-width: 1080px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #edf0f5; vertical-align: top; font-size: 13px; }
+    th { background: #f1f4f9; color: #303847; font-size: 12px; white-space: nowrap; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td:nth-child(n+2) { white-space: nowrap; }
+    .bar { width: 130px; height: 6px; background: #edf1f6; border-radius: 999px; margin-top: 5px; overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: 999px; }
+    .bar .green { background: var(--green); }
+    .bar .blue { background: var(--blue); }
+    .action-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .action { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: #fff; }
+    .action strong { display: block; margin-bottom: 6px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+    .tag.good { color: #126c35; background: var(--soft-green); }
+    .tag.warn { color: #8a4a05; background: var(--soft-amber); }
+    .tag.bad { color: #971b1b; background: var(--soft-red); }
+    .funnel { display: grid; gap: 10px; }
+    .funnel-row { display: grid; grid-template-columns: 92px 1fr 92px; align-items: center; gap: 10px; font-size: 13px; }
+    .track { height: 12px; background: #edf1f6; border-radius: 999px; overflow: hidden; }
+    .track span { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      .kpis, .two, .three, .action-list { grid-template-columns: 1fr; }
+      .page { padding: 18px 12px 48px; }
+      .kpi .value { font-size: 23px; }
+      table { min-width: 820px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>TikTok GMV Max 6月广告分析报告</h1>
+        <p>结论先行版：整体能跑正，但增长来自少数 campaign、商品和素材组合；下一步应控低效放量，把预算集中到已验证组合。</p>
+      </div>
+      <div class="meta">
+        <span class="pill">数据期：2026-06-01 至 2026-06-26 03:00</span>
+        <span class="pill">币种：USD</span>
+        <span class="pill">日报汇总行已剔除</span>
+        <span class="pill">生成日期：2026-06-26</span>
+      </div>
+    </header>
+
+    <section class="section grid kpis">
+      <div class="card kpi"><div class="label">广告消耗</div><div class="value">$998.15</div><div class="sub">Campaign overview 明细日合计</div></div>
+      <div class="card kpi"><div class="label">广告 GMV</div><div class="value">$2,733.71</div><div class="sub">平台总收入口径</div></div>
+      <div class="card kpi"><div class="label">SKU 订单</div><div class="value">71</div><div class="sub">平均 CPA $14.06</div></div>
+      <div class="card kpi"><div class="label">整体 ROI</div><div class="value">2.74x</div><div class="sub">GMV / 广告消耗</div></div>
+      <div class="card kpi"><div class="label">CTR</div><div class="value">2.37%</div><div class="sub">4,910 点击 / 206,991 曝光</div></div>
+      <div class="card kpi"><div class="label">收入-消耗</div><div class="value">$1,735.56</div><div class="sub">非净利润，未扣商品成本</div></div>
+    </section>
+
+    <section class="section grid two">
+      <div class="card">
+        <h2>核心判断</h2>
+        <div class="callout"><strong>6月 GMV Max 可以继续放量，但不能全账户平均放量。</strong>前两个计划用 67.1% 的消耗拿到 84.6% 的 GMV 和 94.6% 的广告侧回收差额，是真正的增长来源。</div>
+        <ul class="summary-list">
+          <li>整体 ROI 2.74x，CPA $14.06，属于可继续优化放量的状态。</li>
+          <li>6/20 后消耗增加到 $542.25，ROI 仍有 2.75x，CPA 从前段 $16.28 改善到 $12.61。</li>
+          <li>低效主要集中在 G1 耳机、Linxt 100W 充电宝，以及新建/自动创建促销计划；这些不是没流量，而是点击后订单转化弱。</li>
+          <li>素材层面要分开看“高 GMV”和“高效率”：部分视频贡献收入但消耗过重，不能按收入榜直接加预算。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>广告漏斗</h2>
+        <div class="funnel">
+          <div class="funnel-row"><span>曝光</span><div class="track"><span style="width:100%"></span></div><strong>206,991</strong></div>
+          <div class="funnel-row"><span>点击</span><div class="track"><span style="width:19.0%"></span></div><strong>4,910</strong></div>
+          <div class="funnel-row"><span>订单</span><div class="track"><span style="width:26.0%"></span></div><strong>71</strong></div>
+        </div>
+        <p class="note" style="margin-top:12px;">当前更像“素材/商品转化效率问题”，不是单纯曝光不足。CTR 2.37% 不低，但点击到订单 CVR 只有 1.45%。</p>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>日趋势：6/17 起明显起量，6/20 后 CPA 改善</h2>
+      
+    <svg class="chart" viewBox="0 0 920 310" role="img" aria-label="Daily cost and GMV trend">
+      <rect width="920" height="310" class="svg-bg" />
+      <line x1="52" y1="256.00" x2="898" y2="256.00" class="svg-grid" /><text x="8" y="260.00" class="svg-label">$0</text><line x1="52" y1="198.00" x2="898" y2="198.00" class="svg-grid" /><text x="8" y="202.00" class="svg-label">$210</text><line x1="52" y1="140.00" x2="898" y2="140.00" class="svg-grid" /><text x="8" y="144.00" class="svg-label">$419</text><line x1="52" y1="82.00" x2="898" y2="82.00" class="svg-grid" /><text x="8" y="86.00" class="svg-label">$629</text><line x1="52" y1="24.00" x2="898" y2="24.00" class="svg-grid" /><text x="8" y="28.00" class="svg-label">$839</text>
+      <rect x="44.00" y="255.96" width="16.00" height="0.04" rx="2" class="svg-cost" /><rect x="77.84" y="250.74" width="16.00" height="5.26" rx="2" class="svg-cost" /><rect x="111.68" y="242.17" width="16.00" height="13.83" rx="2" class="svg-cost" /><rect x="145.52" y="244.04" width="16.00" height="11.96" rx="2" class="svg-cost" /><rect x="179.36" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="213.20" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="247.04" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="280.88" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="314.72" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="348.56" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="382.40" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="416.24" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="450.08" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="483.92" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="517.76" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" /><rect x="551.60" y="248.98" width="16.00" height="7.02" rx="2" class="svg-cost" /><rect x="585.44" y="202.98" width="16.00" height="53.02" rx="2" class="svg-cost" /><rect x="619.28" y="237.59" width="16.00" height="18.41" rx="2" class="svg-cost" /><rect x="653.12" y="239.45" width="16.00" height="16.55" rx="2" class="svg-cost" /><rect x="686.96" y="239.14" width="16.00" height="16.86" rx="2" class="svg-cost" /><rect x="720.80" y="242.55" width="16.00" height="13.45" rx="2" class="svg-cost" /><rect x="754.64" y="239.72" width="16.00" height="16.28" rx="2" class="svg-cost" /><rect x="788.48" y="222.66" width="16.00" height="33.34" rx="2" class="svg-cost" /><rect x="822.32" y="220.40" width="16.00" height="35.60" rx="2" class="svg-cost" /><rect x="856.16" y="221.55" width="16.00" height="34.45" rx="2" class="svg-cost" /><rect x="890.00" y="256.00" width="16.00" height="0.00" rx="2" class="svg-cost" />
+      <polyline points="52.00,256.00 85.84,256.00 119.68,222.43 153.52,256.00 187.36,256.00 221.20,256.00 255.04,256.00 288.88,256.00 322.72,256.00 356.56,256.00 390.40,256.00 424.24,256.00 458.08,256.00 491.92,256.00 525.76,256.00 559.60,242.72 593.44,48.86 627.28,205.76 661.12,217.25 694.96,187.67 728.80,243.32 762.64,177.31 796.48,189.08 830.32,162.30 864.16,163.22 898.00,256.00" fill="none" class="svg-revenue" />
+      <circle cx="119.68" cy="222.43" r="3.2" class="svg-revenue-dot" /><circle cx="559.60" cy="242.72" r="3.2" class="svg-revenue-dot" /><circle cx="593.44" cy="48.86" r="3.2" class="svg-revenue-dot" /><circle cx="627.28" cy="205.76" r="3.2" class="svg-revenue-dot" /><circle cx="661.12" cy="217.25" r="3.2" class="svg-revenue-dot" /><circle cx="694.96" cy="187.67" r="3.2" class="svg-revenue-dot" /><circle cx="728.80" cy="243.32" r="3.2" class="svg-revenue-dot" /><circle cx="762.64" cy="177.31" r="3.2" class="svg-revenue-dot" /><circle cx="796.48" cy="189.08" r="3.2" class="svg-revenue-dot" /><circle cx="830.32" cy="162.30" r="3.2" class="svg-revenue-dot" /><circle cx="864.16" cy="163.22" r="3.2" class="svg-revenue-dot" />
+      <line x1="52" y1="256" x2="898" y2="256" class="svg-axis" />
+      <text x="52.00" y="286" text-anchor="middle" class="svg-label">6/1</text><text x="187.36" y="286" text-anchor="middle" class="svg-label">6/5</text><text x="356.56" y="286" text-anchor="middle" class="svg-label">6/10</text><text x="525.76" y="286" text-anchor="middle" class="svg-label">6/15</text><text x="694.96" y="286" text-anchor="middle" class="svg-label">6/20</text><text x="864.16" y="286" text-anchor="middle" class="svg-label">6/25</text><text x="898.00" y="286" text-anchor="middle" class="svg-label">6/26</text>
+    </svg>
+    
+      <div class="legend"><span><i class="dot green"></i>GMV 折线</span><span><i class="dot blue"></i>消耗柱</span></div>
+      <div class="table-wrap "><table><thead><tr><th>日期</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CPA</th></tr></thead><tbody><tr><td>2026-06-01</td><td>$0.14</td><td>$0.00</td><td>0</td><td>0.00x</td><td>-</td></tr><tr><td>2026-06-02</td><td>$19.03</td><td>$0.00</td><td>0</td><td>0.00x</td><td>-</td></tr><tr><td>2026-06-03</td><td>$50.00</td><td>$121.38</td><td>2</td><td>2.43x</td><td>$25.00</td></tr><tr><td>2026-06-04</td><td>$43.25</td><td>$0.00</td><td>0</td><td>0.00x</td><td>-</td></tr><tr><td>2026-06-16</td><td>$25.38</td><td>$48.01</td><td>2</td><td>1.89x</td><td>$12.69</td></tr><tr><td>2026-06-17</td><td>$191.69</td><td>$748.95</td><td>10</td><td>3.91x</td><td>$19.17</td></tr><tr><td>2026-06-18</td><td>$66.57</td><td>$181.64</td><td>11</td><td>2.73x</td><td>$6.05</td></tr><tr><td>2026-06-19</td><td>$59.84</td><td>$140.12</td><td>3</td><td>2.34x</td><td>$19.95</td></tr><tr><td>2026-06-20</td><td>$60.97</td><td>$247.05</td><td>10</td><td>4.05x</td><td>$6.10</td></tr><tr><td>2026-06-21</td><td>$48.62</td><td>$45.86</td><td>2</td><td>0.94x</td><td>$24.31</td></tr><tr><td>2026-06-22</td><td>$58.85</td><td>$284.53</td><td>5</td><td>4.83x</td><td>$11.77</td></tr><tr><td>2026-06-23</td><td>$120.55</td><td>$241.94</td><td>7</td><td>2.01x</td><td>$17.22</td></tr><tr><td>2026-06-24</td><td>$128.71</td><td>$338.77</td><td>9</td><td>2.63x</td><td>$14.30</td></tr><tr><td>2026-06-25</td><td>$124.55</td><td>$335.46</td><td>10</td><td>2.69x</td><td>$12.46</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section card">
+      <h2>Campaign 诊断</h2>
+      <p class="note" style="margin-bottom:12px;">优先级很清楚：保留并提高两个 ROI 3x+ 的主计划；对 ROI 1.0-1.4 的自动创建/旧促销计划先限额。</p>
+      <div class="table-wrap "><table><thead><tr><th>Campaign</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CPA</th><th>GMV占比</th><th>动作</th></tr></thead><tbody><tr><td>商品 GMV Max_总收入_7sGood_20260616144033</td><td>$404.28</td><td>$1,365.77<div class="bar"><span class="green" style="width:100.0%"></span></div></td><td>36</td><td>3.38x</td><td>$11.23</td><td>50.0%</td><td>加预算，保 ROI 阈值</td></tr><tr><td>商品 GMV Max_总收入_7sGood_20260620222119</td><td>$265.26</td><td>$946.10<div class="bar"><span class="green" style="width:69.3%"></span></div></td><td>23</td><td>3.57x</td><td>$11.53</td><td>34.6%</td><td>加预算，保 ROI 阈值</td></tr><tr><td>[Auto-created]JP トクトク大感謝祭〜１周年記念SALE〜_2026…</td><td>$192.02</td><td>$268.51<div class="bar"><span class="green" style="width:19.7%"></span></div></td><td>7</td><td>1.40x</td><td>$27.43</td><td>9.8%</td><td>限预算，先修商品/素材</td></tr><tr><td>商品 GMV Max_4月tk大促A1_7sGood_20260419180329</td><td>$112.42</td><td>$121.38<div class="bar"><span class="green" style="width:8.9%"></span></div></td><td>2</td><td>1.08x</td><td>$56.21</td><td>4.4%</td><td>限预算，先修商品/素材</td></tr><tr><td>[Auto-created]JP トクトク大感謝祭〜１周年記念SALE〜_2026…</td><td>$24.19</td><td>$31.95<div class="bar"><span class="green" style="width:2.3%"></span></div></td><td>3</td><td>1.32x</td><td>$8.06</td><td>1.2%</td><td>小预算测试</td></tr><tr><td>Product GMV Max_少数派4月tk大促_7sGood_20260417…</td><td>$0.00</td><td>$0.00<div class="bar"><span class="green" style="width:0.0%"></span></div></td><td>0</td><td>0.00x</td><td>-</td><td>0.0%</td><td>小预算测试</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section grid two">
+      <div class="card">
+        <h2>商品取舍</h2>
+        <p class="note" style="margin-bottom:12px;">商品维度使用 creative 明细的 6 月口径，商品导出文件只用于补全名称，因为部分商品文件起始日期在 5 月。</p>
+        <div class="table-wrap "><table><thead><tr><th>商品</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CPA</th><th>CTR</th><th>CVR</th><th>动作</th></tr></thead><tbody><tr><td>TALIX DingTalk A1 AI 录音笔</td><td>$43.39</td><td>$660.30<div class="bar"><span class="green" style="width:100.0%"></span></div></td><td>4</td><td>15.22x</td><td>$10.85</td><td>3.0%</td><td>2.2%</td><td>优先放量</td></tr><tr><td>TALIX AuraHalo G1 耳机</td><td>$374.96</td><td>$466.59<div class="bar"><span class="green" style="width:70.7%"></span></div></td><td>8</td><td>1.24x</td><td>$46.87</td><td>2.9%</td><td>0.6%</td><td>暂停或重做卖点</td></tr><tr><td>TALIX X6 イヤーカフ耳机</td><td>$178.51</td><td>$438.23<div class="bar"><span class="green" style="width:66.4%"></span></div></td><td>21</td><td>2.45x</td><td>$8.50</td><td>4.0%</td><td>2.9%</td><td>稳步加量</td></tr><tr><td>虎大工業 BT-22 电池式充电宝</td><td>$43.41</td><td>$396.94<div class="bar"><span class="green" style="width:60.1%"></span></div></td><td>7</td><td>9.14x</td><td>$6.20</td><td>2.3%</td><td>3.3%</td><td>优先放量</td></tr><tr><td>TALIX Linxt 100W 充电宝</td><td>$249.28</td><td>$235.17<div class="bar"><span class="green" style="width:35.6%"></span></div></td><td>6</td><td>0.94x</td><td>$41.55</td><td>2.3%</td><td>0.9%</td><td>暂停或重做卖点</td></tr><tr><td>Feeco-呪文が失われたときシリーズ・1ケース8個入り・ブラインドボックス・かわ…</td><td>$1.59</td><td>$142.23<div class="bar"><span class="green" style="width:21.5%"></span></div></td><td>1</td><td>89.56x</td><td>$1.59</td><td>1.8%</td><td>4.0%</td><td>保留测试</td></tr><tr><td>BABY THREE 盲盒</td><td>$0.50</td><td>$77.31<div class="bar"><span class="green" style="width:11.7%"></span></div></td><td>1</td><td>154.01x</td><td>$0.50</td><td>2.0%</td><td>3.3%</td><td>保留测试</td></tr><tr><td>【MANCHAO】MIOCO初代 600％ 森の秘密・ぬいぐるみ・ブラインドボック…</td><td>$4.01</td><td>$67.05<div class="bar"><span class="green" style="width:10.2%"></span></div></td><td>2</td><td>16.74x</td><td>$2.00</td><td>2.7%</td><td>3.7%</td><td>保留测试</td></tr><tr><td>Quote/0 磁吸电子纸</td><td>$1.41</td><td>$37.81<div class="bar"><span class="green" style="width:5.7%"></span></div></td><td>1</td><td>26.84x</td><td>$1.41</td><td>1.4%</td><td>33.3%</td><td>保留测试</td></tr><tr><td>ブラインドボックス用・顔パーツ・400％・100％・切り替え・自分でDIY【ランダ…</td><td>$0.41</td><td>$29.55<div class="bar"><span class="green" style="width:4.5%"></span></div></td><td>3</td><td>71.22x</td><td>$0.14</td><td>2.3%</td><td>9.4%</td><td>优先放量</td></tr><tr><td>待ってくれシリーズ・1ケース6個入り・ぬいぐるみ・ブラインドボックス・かわいい【開…</td><td>$0.80</td><td>$24.93<div class="bar"><span class="green" style="width:3.8%"></span></div></td><td>1</td><td>31.05x</td><td>$0.80</td><td>1.7%</td><td>4.8%</td><td>保留测试</td></tr><tr><td>【JOTOYS】OYOクマちゃんおでかけ百宝袋シリーズ・ブラインドボックス・かわい…</td><td>$0.59</td><td>$23.65<div class="bar"><span class="green" style="width:3.6%"></span></div></td><td>1</td><td>40.28x</td><td>$0.59</td><td>2.1%</td><td>12.5%</td><td>保留测试</td></tr></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>商品结论</h2>
+        <div class="action-list" style="grid-template-columns: 1fr;">
+          <div class="action"><span class="tag good">放量</span><strong>TALIX DingTalk A1、虎大工業 BT-22</strong><p>低消耗高回收，A1 ROI 约 15x，BT-22 ROI 约 9x。要复制现有达人脚本，而不是只加商品预算。</p></div>
+          <div class="action"><span class="tag good">稳放</span><strong>TALIX X6 イヤーカフ耳机</strong><p>订单量最高，ROI 约 2.45x，适合用更多中低成本素材继续铺，但要监控 CPA。</p></div>
+          <div class="action"><span class="tag bad">收缩</span><strong>AuraHalo G1、Linxt 100W</strong><p>两者合计消耗高，但 CVR 偏低。先修 offer、卖点、落地页或素材前 3 秒，再恢复放量。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>账号/达人表现</h2>
+      <p class="note" style="margin-bottom:12px;">账号层不能只看 GMV。たくたっくん贡献收入最高，但消耗也最高，整体 ROI 约 1.44x；ゆるとと、夫婦バラエティらぼ等小消耗高 ROI 素材更值得复制。</p>
+      <div class="table-wrap "><table><thead><tr><th>账号</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CPA</th><th>消耗占比</th><th>GMV占比</th></tr></thead><tbody><tr><td>たくたっくん🐧❄️</td><td>$500.21</td><td>$718.63<div class="bar"><span class="green" style="width:100.0%"></span></div></td><td>12</td><td>1.44x</td><td>$41.68</td><td>50.1%</td><td>26.3%</td></tr><tr><td>未归因账号/无账号</td><td>$177.37</td><td>$618.85<div class="bar"><span class="green" style="width:86.1%"></span></div></td><td>29</td><td>3.49x</td><td>$6.12</td><td>17.8%</td><td>22.6%</td></tr><tr><td>ゆるとと</td><td>$12.25</td><td>$493.06<div class="bar"><span class="green" style="width:68.6%"></span></div></td><td>3</td><td>40.25x</td><td>$4.08</td><td>1.2%</td><td>18.0%</td></tr><tr><td>夫婦バラエティらぼ</td><td>$24.19</td><td>$241.69<div class="bar"><span class="green" style="width:33.6%"></span></div></td><td>4</td><td>9.99x</td><td>$6.05</td><td>2.4%</td><td>8.8%</td></tr><tr><td>マジクソかんぱにー🗿</td><td>$0.00</td><td>$225.20<div class="bar"><span class="green" style="width:31.3%"></span></div></td><td>10</td><td>0.00x</td><td>$0.00</td><td>0.0%</td><td>8.2%</td></tr><tr><td>きさらぎ（激アツJAPAN）</td><td>$8.61</td><td>$105.75<div class="bar"><span class="green" style="width:14.7%"></span></div></td><td>2</td><td>12.28x</td><td>$4.31</td><td>0.9%</td><td>3.9%</td></tr><tr><td>こけもも🍒｜バズ速報</td><td>$9.02</td><td>$60.05<div class="bar"><span class="green" style="width:8.4%"></span></div></td><td>3</td><td>6.66x</td><td>$3.01</td><td>0.9%</td><td>2.2%</td></tr><tr><td>あまおう⭐︎休みくらい贅沢したい</td><td>$12.12</td><td>$55.69<div class="bar"><span class="green" style="width:7.7%"></span></div></td><td>1</td><td>4.59x</td><td>$12.12</td><td>1.2%</td><td>2.0%</td></tr><tr><td>しげと| iPhone・ガジェット活用術</td><td>$0.20</td><td>$55.69<div class="bar"><span class="green" style="width:7.7%"></span></div></td><td>1</td><td>278.43x</td><td>$0.20</td><td>0.0%</td><td>2.0%</td></tr><tr><td>杉崎ゆめ (すぎゆめ)</td><td>$0.96</td><td>$49.51<div class="bar"><span class="green" style="width:6.9%"></span></div></td><td>1</td><td>51.57x</td><td>$0.96</td><td>0.1%</td><td>1.8%</td></tr><tr><td>家電彼女</td><td>$2.72</td><td>$37.81<div class="bar"><span class="green" style="width:5.3%"></span></div></td><td>1</td><td>13.90x</td><td>$2.72</td><td>0.3%</td><td>1.4%</td></tr><tr><td>五目飯波平</td><td>$59.89</td><td>$18.56<div class="bar"><span class="green" style="width:2.6%"></span></div></td><td>1</td><td>0.31x</td><td>$59.89</td><td>6.0%</td><td>0.7%</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section card">
+      <h2>优先复制的视频素材</h2>
+      <p class="note" style="margin-bottom:12px;">以下按 GMV 排序，但动作列会区分“复制脚本”和“仅保留观察”。</p>
+      <div class="table-wrap wide"><table><thead><tr><th>账号</th><th>商品</th><th>视频标题</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CTR</th><th>CVR</th><th>动作</th></tr></thead><tbody><tr><td>ゆるとと</td><td>TALIX DingTalk A1 AI 录音笔</td><td>2026年最新版のAIボイスレコーダー。 話す・聞く・考えるだけ。 書く作業は、全部AIに任せ…</td><td>$12.25</td><td>$493.06<div class="bar"><span class="green" style="width:100.0%"></span></div></td><td>3</td><td>40.25x</td><td>7.4%</td><td>7.0%</td><td>复制脚本/扩同款</td></tr><tr><td>たくたっくん🐧❄️</td><td>TALIX AuraHalo G1 耳机</td><td>ガチ評価8.9/10 これは本当に良い商品です。このイヤホンのメイン、強調すべき点。1.耳につ…</td><td>$310.72</td><td>$355.22<div class="bar"><span class="green" style="width:72.0%"></span></div></td><td>6</td><td>1.14x</td><td>3.7%</td><td>0.6%</td><td>降权或暂停</td></tr><tr><td>夫婦バラエティらぼ</td><td>虎大工業 BT-22 电池式充电宝</td><td>男のロマン溢れる電池式モバイルバッテリーのご紹介😎付属の電池は充電式なので、何度でも使えるし、…</td><td>$13.07</td><td>$241.69<div class="bar"><span class="green" style="width:49.0%"></span></div></td><td>4</td><td>18.49x</td><td>2.3%</td><td>10.5%</td><td>复制脚本/扩同款</td></tr><tr><td>マジクソかんぱにー🗿</td><td>TALIX X6 イヤーカフ耳机</td><td>【皆さんはアリ派？ナシ派？】 #PR #TALIXEarbudsX6 #イヤーカフ型 #7sg…</td><td>$0.00</td><td>$225.20<div class="bar"><span class="green" style="width:45.7%"></span></div></td><td>10</td><td>0.00x</td><td>-</td><td>-</td><td>观察</td></tr><tr><td>たくたっくん🐧❄️</td><td>TALIX Linxt 100W 充电宝</td><td>⚡️100Wは速すぎだろ笑⚡️ノートパソコンの方、高速充電にこだわりたい方におすすめのモバイル…</td><td>$178.39</td><td>$196.17<div class="bar"><span class="green" style="width:39.8%"></span></div></td><td>5</td><td>1.10x</td><td>3.5%</td><td>1.3%</td><td>降权或暂停</td></tr><tr><td>たくたっくん🐧❄️</td><td>TALIX DingTalk A1 AI 录音笔</td><td>社会人の方へ。これあると自由時間が増えストレスが減ります。 焦ることもなくなり、忘れることもな…</td><td>$10.92</td><td>$167.24<div class="bar"><span class="green" style="width:33.9%"></span></div></td><td>1</td><td>15.31x</td><td>5.6%</td><td>4.5%</td><td>保留加测</td></tr><tr><td>きさらぎ（激アツJAPAN）</td><td>虎大工業 BT-22 电池式充电宝</td><td>ロマンを感じる充電式モバイルバッテリーがかっこ良すぎた#トクトクsale #GW特集 #GWの…</td><td>$8.61</td><td>$105.75<div class="bar"><span class="green" style="width:21.4%"></span></div></td><td>2</td><td>12.28x</td><td>3.0%</td><td>5.7%</td><td>复制脚本/扩同款</td></tr><tr><td>こけもも🍒｜バズ速報</td><td>TALIX X6 イヤーカフ耳机</td><td>アクセサリーみたいでかわいい🩷オープンイヤー型イヤホン「TALIX Earbuds X6」🎧 …</td><td>$8.99</td><td>$60.05<div class="bar"><span class="green" style="width:12.2%"></span></div></td><td>3</td><td>6.68x</td><td>6.4%</td><td>6.0%</td><td>复制脚本/扩同款</td></tr><tr><td>あまおう⭐︎休みくらい贅沢したい</td><td>TALIX AuraHalo G1 耳机</td><td>ずっとイヤホン使ってる人はまじこれ使って#トクトクSALE #GW特集 #GWの過ごし方 #イ…</td><td>$4.30</td><td>$55.69<div class="bar"><span class="green" style="width:11.3%"></span></div></td><td>1</td><td>12.95x</td><td>2.5%</td><td>5.6%</td><td>保留加测</td></tr><tr><td>しげと| iPhone・ガジェット活用術</td><td>TALIX AuraHalo G1 耳机</td><td>@shi_phone1127◀︎他の裏ワザはこちら 「実はこれ…」 いつもいいねやコメントして…</td><td>$0.20</td><td>$55.69<div class="bar"><span class="green" style="width:11.3%"></span></div></td><td>1</td><td>278.43x</td><td>0.0%</td><td>-</td><td>保留加测</td></tr><tr><td>杉崎ゆめ (すぎゆめ)</td><td>虎大工業 BT-22 电池式充电宝</td><td>✨電池交換式だから旅行や出張にも便利！ 5000mAh電池×4本で最大20000mAh🔋 3秒…</td><td>$0.00</td><td>$49.51<div class="bar"><span class="green" style="width:10.0%"></span></div></td><td>1</td><td>0.00x</td><td>-</td><td>-</td><td>观察</td></tr><tr><td>家電彼女</td><td>Quote/0 磁吸电子纸</td><td>天気もニュースも全自動で表示！ ペタッと貼れる次世代の電子ペーパー Quote/0 が便利すぎ…</td><td>$0.44</td><td>$37.81<div class="bar"><span class="green" style="width:7.7%"></span></div></td><td>1</td><td>85.94x</td><td>2.0%</td><td>100.0%</td><td>保留加测</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section card">
+      <h2>需要降权/暂停的素材</h2>
+      <p class="note" style="margin-bottom:12px;">这批素材花费已经超过 $20 且 ROI 低于 1.5x。尤其注意：有些 CTR 不低，但转化率明显不够，说明不是“钩子不行”，而是人群、商品承接或价格刺激不足。</p>
+      <div class="table-wrap wide"><table><thead><tr><th>账号</th><th>商品</th><th>视频标题</th><th>消耗</th><th>GMV</th><th>订单</th><th>ROI</th><th>CTR</th><th>CVR</th><th>动作</th></tr></thead><tbody><tr><td>たくたっくん🐧❄️</td><td>TALIX AuraHalo G1 耳机</td><td>ガチ評価8.9/10 これは本当に良い商品です。このイヤホンのメイン、強調すべき点。1.耳につ…</td><td>$310.72</td><td>$355.22</td><td>6</td><td>1.14x</td><td>3.7%</td><td>0.6%</td><td>降权或暂停</td></tr><tr><td>たくたっくん🐧❄️</td><td>TALIX Linxt 100W 充电宝</td><td>⚡️100Wは速すぎだろ笑⚡️ノートパソコンの方、高速充電にこだわりたい方におすすめのモバイル…</td><td>$178.39</td><td>$196.17</td><td>5</td><td>1.10x</td><td>3.5%</td><td>1.3%</td><td>降权或暂停</td></tr><tr><td>五目飯波平</td><td>TALIX X6 イヤーカフ耳机</td><td>イヤーカフ型初めて使ってみたけどすごく良い感じ🥰 とにかく軽い！本当につけてることを忘れる！耳…</td><td>$59.89</td><td>$18.56</td><td>1</td><td>0.31x</td><td>6.6%</td><td>0.3%</td><td>降权或暂停</td></tr><tr><td>リオ</td><td>TALIX X6 イヤーカフ耳机</td><td>#tiktokショップ #おすすめ #イヤホン</td><td>$30.19</td><td>$0.00</td><td>0</td><td>0.00x</td><td>5.9%</td><td>0.0%</td><td>降权或暂停</td></tr><tr><td>けんじ｜限界パパの生存戦略</td><td>TALIX Linxt 100W 充电宝</td><td>このサイズ感で100Wはすごい！ #自分へのご褒美 #tiktokshopこれ買い #初夏セー…</td><td>$28.61</td><td>$0.00</td><td>0</td><td>0.00x</td><td>2.4%</td><td>0.0%</td><td>降权或暂停</td></tr></tbody></table></div>
+    </section>
+
+    <section class="section">
+      <h2>下一步动作</h2>
+      <div class="action-list">
+        <div class="action"><span class="tag good">1. 预算</span><strong>主计划日预算逐日加 20%-30%</strong><p>只加到 ROI 3x+ 的 1868131573863634 和 1868520849223922。守住 ROI 2.5x、CPA $15 两条线，低于阈值当天停止加额。</p></div>
+        <div class="action"><span class="tag bad">2. 止损</span><strong>限制 ROI 1.5x 以下计划</strong><p>1862889378028578、1868684046316561、1868738833875122 先降到小预算学习，不要跟随 GMV Max 自动扩量。</p></div>
+        <div class="action"><span class="tag good">3. 素材</span><strong>复制 A1 与 BT-22 的高 ROI 叙事</strong><p>A1 的“会议/记录/效率解放”、BT-22 的“电池式/旅行/应急/男生 gadget 感”已经被验证，优先找相似达人复刻。</p></div>
+        <div class="action"><span class="tag warn">4. 商品</span><strong>G1 与 Linxt 先改承接再加钱</strong><p>G1、Linxt 不是没有点击，而是点击到购买弱。先测价格钩子、套装、优惠券、商品页首图与前 3 秒卖点。</p></div>
+        <div class="action"><span class="tag warn">5. 归因</span><strong>补齐无视频 ID/无账号行</strong><p>当前未归因或无账号行包含 $618.85 GMV、29 单、$177.37 消耗，不能误算到达人表现里。</p></div>
+        <div class="action"><span class="tag good">6. 复盘节奏</span><strong>每天看三张榜</strong><p>Campaign ROI 榜、商品 ROI/CPA 榜、素材花费低效榜。GMV Max 的关键不是开关，而是让系统只吃到好素材和好商品。</p></div>
+      </div>
+    </section>
+
+    <footer>
+      数据来源：Campaign overview data 20260601 - 20260626.xlsx；creative data for product campaigns 2026-06-01 00 ~ 2026-06-26 03.xlsx；Creatives video data 20260601 - 20260626.xlsx；4 个 product export 文件。说明：ROI 为广告收入 / 广告消耗；“收入-消耗”不是净利润，未扣商品成本、平台费、达人佣金和履约成本。
+    </footer>
+  </main>
+</body>
+</html>
